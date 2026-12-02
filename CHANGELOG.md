@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/blinkk/degu/compare/v3.3.0...v3.3.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** upgrade tsup to 9.0.0 and vite to 8.4.1 ([#317](https://github.com/blinkk/degu/issues/317)) ([0da21ad](https://github.com/blinkk/degu/commit/0da21ad3b335e7ae6e5d35c420d9cd9b1b0cfd77))
+
 ## [3.3.0](https://github.com/blinkk/degu/compare/v3.2.2...v3.3.0) (2026-11-24)
 
 
