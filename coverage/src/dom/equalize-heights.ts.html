@@ -407,7 +407,7 @@ export class EqualizeHeights {
 <span class="cstat-no" title="statement not covered" >    this.watcher.add({</span>
       element: window,
       on: 'smartResize',
-      callback: func.debounce(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      callback: func.<span class="fstat-no" title="function not covered" >debounce(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.run();</span>
       }, 20),
     });
@@ -418,7 +418,7 @@ export class EqualizeHeights {
    * Runs a function against the set of internal elements.
    */
 <span class="fstat-no" title="function not covered" >  forEachElement(c</span>allback: Function) {
-<span class="cstat-no" title="statement not covered" >    this.elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      callback(element);</span>
     });
   }
@@ -452,15 +452,15 @@ export class EqualizeHeights {
 <span class="fstat-no" title="function not covered" >  setToTallestElement() {</span>
 <span class="cstat-no" title="statement not covered" >    this.elements = Array.from(this.root.querySelectorAll(this.selector));</span>
     let largestHeight = <span class="cstat-no" title="statement not covered" >0;</span>
-<span class="cstat-no" title="statement not covered" >    this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      element.style.minHeight = '';</span>
     });
-<span class="cstat-no" title="statement not covered" >    window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
         const height = <span class="cstat-no" title="statement not covered" >element.getBoundingClientRect().height;</span>
 <span class="cstat-no" title="statement not covered" >        largestHeight = Math.max(height, largestHeight);</span>
       });
-<span class="cstat-no" title="statement not covered" >      this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        element.style.minHeight = largestHeight + 'px';</span>
       });
     });
@@ -472,24 +472,24 @@ export class EqualizeHeights {
 <span class="fstat-no" title="function not covered" >  setToShortestElement() {</span>
 <span class="cstat-no" title="statement not covered" >    this.elements = Array.from(this.root.querySelectorAll(this.selector));</span>
     let shortestHeight = <span class="cstat-no" title="statement not covered" >10000;</span>
-<span class="cstat-no" title="statement not covered" >    this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      element.style.maxHeight = 'none';</span>
     });
-<span class="cstat-no" title="statement not covered" >    this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
       const height = <span class="cstat-no" title="statement not covered" >element.offsetHeight;</span>
 <span class="cstat-no" title="statement not covered" >      if (height &lt; shortestHeight) {</span>
 <span class="cstat-no" title="statement not covered" >        shortestHeight = height;</span>
       }
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      element.style.maxHeight = shortestHeight + 'px';</span>
     });
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  removeEqualHeights() {</span>
 <span class="cstat-no" title="statement not covered" >    this.elements = Array.from(this.root.querySelectorAll(this.selector));</span>
-<span class="cstat-no" title="statement not covered" >    this.forEachElement(<span class="fstat-no" title="function not covered" >(e</span>lement: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >forEachElement((e</span>lement: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      element.style.maxHeight = '';</span>
 <span class="cstat-no" title="statement not covered" >      element.style.minHeight = '';</span>
     });
@@ -508,7 +508,7 @@ export class EqualizeHeights {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

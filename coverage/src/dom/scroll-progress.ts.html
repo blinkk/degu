@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/72</span>
+                <span class='fraction'>0/71</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/41</span>
+                <span class='fraction'>0/39</span>
             </div>
         
             
@@ -814,7 +814,7 @@ import {DomWatcher} from './dom-watcher';
 import type {InviewProgress} from './inview-progress';
 import type {ProgressWatcher} from './progress-watcher';
 &nbsp;
-export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum <span class="cstat-no" title="statement not covered" >S</span>crollProgressEvents {</span></span>
+export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum S</span>crollProgressEvents {</span>
 <span class="cstat-no" title="statement not covered" >  RAF = 'raf',</span>
 <span class="cstat-no" title="statement not covered" >  RESIZE = 'resize',</span>
 <span class="cstat-no" title="statement not covered" >  INIT = 'init',</span>
@@ -936,22 +936,22 @@ export class ScrollProgress implements EventDispatcher {
   private element: HTMLElement;
   private domWatcher: DomWatcher;
   private raf: Raf;
-<span class="cstat-no" title="statement not covered" >  private settingsData: ScrollProgressSettings | null = null;</span>
-<span class="cstat-no" title="statement not covered" >  private initialized = false;</span>
-<span class="cstat-no" title="statement not covered" >  private currentProgress = 0;</span>
+  private settingsData: ScrollProgressSettings | null = <span class="cstat-no" title="statement not covered" >null;</span>
+  private initialized = <span class="cstat-no" title="statement not covered" >false;</span>
+  private currentProgress = <span class="cstat-no" title="statement not covered" >0;</span>
   /**
    * The top offset for progress
    */
-<span class="cstat-no" title="statement not covered" >  private topOffset = 0;</span>
+  private topOffset = <span class="cstat-no" title="statement not covered" >0;</span>
   /**
    * The bottom offset for progress
    */
-<span class="cstat-no" title="statement not covered" >  private bottomOffset = 0;</span>
+  private bottomOffset = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
   /**
    * The height value if specified.
    */
-<span class="cstat-no" title="statement not covered" >  private height: number | null = null;</span>
+  private height: number | null = <span class="cstat-no" title="statement not covered" >null;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(e</span>lement: HTMLElement) {
 <span class="cstat-no" title="statement not covered" >    this.eventManager = new EventManager();</span>
@@ -962,7 +962,7 @@ export class ScrollProgress implements EventDispatcher {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: window,
       on: 'smartResize',
-      callback: func.debounce(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      callback: func.<span class="fstat-no" title="function not covered" >debounce(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.onWindowResize();</span>
       }, 300),
     });
@@ -1023,7 +1023,7 @@ export class ScrollProgress implements EventDispatcher {
   }
 &nbsp;
   protected <span class="fstat-no" title="function not covered" >onRaf() {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
       // Mobile case.
 <span class="cstat-no" title="statement not covered" >      if (</span>
         this.settingsData!.mobileBreakpoint &amp;&amp;
@@ -1147,7 +1147,7 @@ export class ScrollProgress implements EventDispatcher {
     // by the delta amount.
     // Example: el.offsetHeight = 500px, height: 100px.
     //        so bottomOffset should be el.offsetHeight - height = 400px
-<span class="cstat-no" title="statement not covered" >    requestAnimationFrame(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >    requestAnimationFrame(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (this.height) {</span>
 <span class="cstat-no" title="statement not covered" >        this.bottomOffset = -(this.element.offsetHeight - this.height);</span>
       }
@@ -1174,7 +1174,7 @@ export class ScrollProgress implements EventDispatcher {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

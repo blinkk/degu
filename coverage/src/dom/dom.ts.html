@@ -3118,7 +3118,7 @@ export function testVideoIsPlaying(video: HTMLVideoElement): boolean {
  */
 export function <span class="fstat-no" title="function not covered" >resetAllVideosInElement(e</span>lement: HTMLElement) {
   const videos = <span class="cstat-no" title="statement not covered" >Array.from(element.querySelectorAll('video'));</span>
-<span class="cstat-no" title="statement not covered" >  videos.forEach(<span class="fstat-no" title="function not covered" >(v</span>ideo) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  videos.<span class="fstat-no" title="function not covered" >forEach((v</span>ideo) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    video.currentTime = 0;</span>
   });
 }
@@ -3130,7 +3130,7 @@ export function <span class="fstat-no" title="function not covered" >resetAllVid
  */
 export function <span class="fstat-no" title="function not covered" >pauseAllVideosInElement(e</span>lement: HTMLElement, reset = <span class="branch-0 cbranch-no" title="branch not covered" >false) {</span>
   const videos = <span class="cstat-no" title="statement not covered" >Array.from(element.querySelectorAll('video'));</span>
-<span class="cstat-no" title="statement not covered" >  videos.forEach(<span class="fstat-no" title="function not covered" >(v</span>ideo) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  videos.<span class="fstat-no" title="function not covered" >forEach((v</span>ideo) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    if (reset) {</span>
 <span class="cstat-no" title="statement not covered" >      video.currentTime = 0;</span>
     }
@@ -3145,14 +3145,14 @@ export function <span class="fstat-no" title="function not covered" >pauseAllVid
  */
 export function <span class="fstat-no" title="function not covered" >playAllVideosInElement(e</span>lement: HTMLElement, reset = <span class="branch-0 cbranch-no" title="branch not covered" >false) {</span>
   const videos = <span class="cstat-no" title="statement not covered" >Array.from(element.querySelectorAll('video'));</span>
-<span class="cstat-no" title="statement not covered" >  videos.forEach(<span class="fstat-no" title="function not covered" >(v</span>ideo) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  videos.<span class="fstat-no" title="function not covered" >forEach((v</span>ideo) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    if (reset) {</span>
 <span class="cstat-no" title="statement not covered" >      video.currentTime = 0;</span>
     }
 <span class="cstat-no" title="statement not covered" >    if (!testVideoIsPlaying(video)) {</span>
       const playPromise = <span class="cstat-no" title="statement not covered" >video.play();</span>
 <span class="cstat-no" title="statement not covered" >      if (playPromise !== undefined) {</span>
-<span class="cstat-no" title="statement not covered" >        playPromise.then(<span class="fstat-no" title="function not covered" >() =&gt; {</span>}).catch(<span class="fstat-no" title="function not covered" >() =&gt; {</span>});</span>
+<span class="cstat-no" title="statement not covered" >        playPromise.<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>}).<span class="fstat-no" title="function not covered" >catch(() =&gt; {</span>});</span>
       }
     }
   });
@@ -3218,7 +3218,7 @@ export function whenVideosLoaded(
     promises.push(defer.getPromise());
     func
       .waitUntil(() =&gt; video.readyState === 4, timeout, 10)
-      .then(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      .<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        defer.resolve();</span>
       });
   });
@@ -3303,13 +3303,13 @@ export function <span class="fstat-no" title="function not covered" >runAfterWin
   // Make sure we are at the bottom of the event
   // stack (hence setTimeout) - this avoids
   // edge cases in which windowLoaded is misevaluated.
-<span class="cstat-no" title="statement not covered" >  window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >  window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >    if (is.windowLoaded()) {</span>
 <span class="cstat-no" title="statement not covered" >      callback();</span>
     } else {
 <span class="cstat-no" title="statement not covered" >      window.addEventListener(</span>
-        'load',
-<span class="fstat-no" title="function not covered" >        () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        'load',</span>
+        () =&gt; {
 <span class="cstat-no" title="statement not covered" >          callback();</span>
         },
         {once: true}
@@ -3336,8 +3336,8 @@ export function <span class="fstat-no" title="function not covered" >runAfterNot
 <span class="cstat-no" title="statement not covered" >    callback();</span>
   } else {
 <span class="cstat-no" title="statement not covered" >    window.addEventListener(</span>
-      'scroll',
-<span class="fstat-no" title="function not covered" >      () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      'scroll',</span>
+      () =&gt; {
 <span class="cstat-no" title="statement not covered" >        callback();</span>
       },
       {once: true, passive: true}
@@ -3413,16 +3413,16 @@ export function <span class="fstat-no" title="function not covered" >getComputed
  * ```
  */
 export function <span class="fstat-no" title="function not covered" >fetchAndMakeImage(s</span>ource: string): Promise&lt;HTMLImageElement&gt; {
-<span class="cstat-no" title="statement not covered" >  return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    fetch(source)</span>
-      .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+      .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
 <span class="cstat-no" title="statement not covered" >        return response.blob();</span>
       })
-      .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+      .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
         const blob = <span class="cstat-no" title="statement not covered" >response;</span>
         const img = <span class="cstat-no" title="statement not covered" >document.createElement('img');</span>
 <span class="cstat-no" title="statement not covered" >        img.decoding = 'async';</span>
-<span class="cstat-no" title="statement not covered" >        img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          resolve(img);</span>
         };
 <span class="cstat-no" title="statement not covered" >        img.src = URL.createObjectURL(blob);</span>
@@ -3436,10 +3436,10 @@ export function <span class="fstat-no" title="function not covered" >fetchAndMak
  * @param blob
  */
 export function <span class="fstat-no" title="function not covered" >makeImageFromBlob(b</span>lob: Blob): Promise&lt;HTMLImageElement&gt; {
-<span class="cstat-no" title="statement not covered" >  return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
     const img = <span class="cstat-no" title="statement not covered" >document.createElement('img');</span>
 <span class="cstat-no" title="statement not covered" >    img.decoding = 'async';</span>
-<span class="cstat-no" title="statement not covered" >    img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      img.onload = null;</span>
 <span class="cstat-no" title="statement not covered" >      resolve(img);</span>
     };
@@ -3458,16 +3458,16 @@ export function <span class="fstat-no" title="function not covered" >makeImageFr
  * @param blob
  */
 export function <span class="fstat-no" title="function not covered" >makeBase64ImageFromBlob(b</span>lob: Blob): Promise&lt;HTMLImageElement&gt; {
-<span class="cstat-no" title="statement not covered" >  return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
     const reader = <span class="cstat-no" title="statement not covered" >new FileReader();</span>
 <span class="cstat-no" title="statement not covered" >    reader.readAsDataURL(blob); // converts the blob to base64 and calls onload</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    reader.addEventListener(</span>
-      'load',
-<span class="fstat-no" title="function not covered" >      () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      'load',</span>
+      () =&gt; {
         const img = <span class="cstat-no" title="statement not covered" >document.createElement('img');</span>
 <span class="cstat-no" title="statement not covered" >        img.src = reader.result as string;</span>
-<span class="cstat-no" title="statement not covered" >        img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          img.onload = null;</span>
 <span class="cstat-no" title="statement not covered" >          resolve(img);</span>
         };
@@ -3480,10 +3480,10 @@ export function <span class="fstat-no" title="function not covered" >makeBase64I
 export function <span class="fstat-no" title="function not covered" >copyBase64Image(</span>
   image: HTMLImageElement
 ): Promise&lt;HTMLImageElement&gt; {
-<span class="cstat-no" title="statement not covered" >  return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
     const img = <span class="cstat-no" title="statement not covered" >document.createElement('img');</span>
 <span class="cstat-no" title="statement not covered" >    img.src = image.src;</span>
-<span class="cstat-no" title="statement not covered" >    img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      img.onload = null;</span>
 <span class="cstat-no" title="statement not covered" >      resolve(img);</span>
     };
@@ -3568,9 +3568,9 @@ export function <span class="fstat-no" title="function not covered" >deleteImage
  */
 export function <span class="fstat-no" title="function not covered" >flushVideos(e</span>l: HTMLElement, sourceAttribute = <span class="branch-0 cbranch-no" title="branch not covered" >'') {</span>
   const videos = <span class="cstat-no" title="statement not covered" >Array.from(el.querySelectorAll('video'));</span>
-<span class="cstat-no" title="statement not covered" >  videos.forEach(<span class="fstat-no" title="function not covered" >(v</span>ideo) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  videos.<span class="fstat-no" title="function not covered" >forEach((v</span>ideo) =&gt; {</span>
     const sources = <span class="cstat-no" title="statement not covered" >Array.from(video.querySelectorAll('source'));</span>
-<span class="cstat-no" title="statement not covered" >    sources.forEach(<span class="fstat-no" title="function not covered" >(s</span>ource: HTMLSourceElement | null) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    sources.<span class="fstat-no" title="function not covered" >forEach((s</span>ource: HTMLSourceElement | null) =&gt; {</span>
       const src = <span class="cstat-no" title="statement not covered" >source!.getAttribute(sourceAttribute) || source!.src;</span>
 <span class="cstat-no" title="statement not covered" >      source!.setAttribute('data-video-src', src);</span>
 <span class="cstat-no" title="statement not covered" >      source!.removeAttribute('src');</span>
@@ -3589,9 +3589,9 @@ export function <span class="fstat-no" title="function not covered" >flushVideos
  */
 export function <span class="fstat-no" title="function not covered" >unflushVideos(e</span>l: HTMLElement, noPlay = <span class="branch-0 cbranch-no" title="branch not covered" >false) {</span>
   const videos = <span class="cstat-no" title="statement not covered" >Array.from(el.querySelectorAll('video'));</span>
-<span class="cstat-no" title="statement not covered" >  videos.forEach(<span class="fstat-no" title="function not covered" >(v</span>ideo) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  videos.<span class="fstat-no" title="function not covered" >forEach((v</span>ideo) =&gt; {</span>
     const sources = <span class="cstat-no" title="statement not covered" >Array.from(video.querySelectorAll('source'));</span>
-<span class="cstat-no" title="statement not covered" >    sources.forEach(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    sources.<span class="fstat-no" title="function not covered" >forEach((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!source.hasAttribute('data-video-src')) {</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
       }
@@ -3699,7 +3699,7 @@ export function <span class="fstat-no" title="function not covered" >resetForceF
   const previouslyFocusedElement = <span class="cstat-no" title="statement not covered" >Array.from(</span>
     document.querySelectorAll('[forcetabindex]')
   );
-<span class="cstat-no" title="statement not covered" >  previouslyFocusedElement.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  previouslyFocusedElement.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
     const tabIndex = <span class="cstat-no" title="statement not covered" >element.getAttribute('forcetabindex');</span>
 <span class="cstat-no" title="statement not covered" >    if (is.defined(tabIndex) &amp;&amp; !is.nullLike(tabIndex) &amp;&amp; tabIndex !== 'none') {</span>
 <span class="cstat-no" title="statement not covered" >      element.setAttribute('tabindex', tabIndex!);</span>
@@ -3728,7 +3728,7 @@ export function <span class="fstat-no" title="function not covered" >forceVOFocu
 <span class="cstat-no" title="statement not covered" >  element.blur();</span>
 &nbsp;
   let focusRepetitions = <span class="cstat-no" title="statement not covered" >0;</span>
-  const int = <span class="cstat-no" title="statement not covered" >window.setInterval(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+  const int = <span class="cstat-no" title="statement not covered" >window.<span class="fstat-no" title="function not covered" >setInterval(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >    element.focus();</span>
 <span class="cstat-no" title="statement not covered" >    focusRepetitions++;</span>
 <span class="cstat-no" title="statement not covered" >    if (focusRepetitions &gt;= focusTotalRepetitions) {</span>
@@ -3766,7 +3766,7 @@ export function <span class="fstat-no" title="function not covered" >setFocusabl
   tabindex: number
 ) {
   const elements: HTMLElement[] = <span class="cstat-no" title="statement not covered" >getFocusableElements(element);</span>
-<span class="cstat-no" title="statement not covered" >  elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
     const currentTabIndex = <span class="cstat-no" title="statement not covered" >element.tabIndex;</span>
 <span class="cstat-no" title="statement not covered" >    if (!element.hasAttribute('originalTabIndex')) {</span>
 <span class="cstat-no" title="statement not covered" >      element.setAttribute('originalTabIndex', currentTabIndex + '');</span>
@@ -3784,7 +3784,7 @@ export function <span class="fstat-no" title="function not covered" >unsetFocusa
     element.querySelectorAll('[originalTabIndex]')
   );
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
     const originalTabIndex: string =
 <span class="cstat-no" title="statement not covered" >      element.getAttribute('originalTabIndex') || '';</span>
 <span class="cstat-no" title="statement not covered" >    element.tabIndex = +originalTabIndex;</span>
@@ -3842,7 +3842,7 @@ export function isDisplayNoneWithAncestors(el: Element): boolean {
  * @param el
  */
 export function <span class="fstat-no" title="function not covered" >isVisibleOnScreen(e</span>l: HTMLElement): boolean {
-  const checkVisibility = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(e</span>l: HTMLElement): boolean =&gt; {</span>
+  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >checkVisibility = (e</span>l: HTMLElement): boolean =&gt; {</span>
     const styles = <span class="cstat-no" title="statement not covered" >getComputedStyle(el as HTMLElement);</span>
 <span class="cstat-no" title="statement not covered" >    return !(</span>
       styles.opacity !== '1' ||
@@ -3910,7 +3910,7 @@ export function <span class="fstat-no" title="function not covered" >appendAfter
  * ```
  */
 export function <span class="fstat-no" title="function not covered" >disableScrolling() {</span>
-  const disabler = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(e</span>: Event) =&gt; {</span>
+  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >disabler = (e</span>: Event) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    e.preventDefault();</span>
   };
 &nbsp;
@@ -3932,7 +3932,7 @@ export function <span class="fstat-no" title="function not covered" >disableScro
     },
   });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  return () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >    domWatcher.dispose();</span>
   };
 }
@@ -3957,7 +3957,7 @@ export function <span class="fstat-no" title="function not covered" >unorphan(e<
   }
 &nbsp;
   const nbsp = <span class="cstat-no" title="statement not covered" >'\xA0';</span>
-<span class="cstat-no" title="statement not covered" >  allTextNodes.forEach(<span class="fstat-no" title="function not covered" >(n</span>ode) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  allTextNodes.<span class="fstat-no" title="function not covered" >forEach((n</span>ode) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    node.nodeValue = node.nodeValue!.replace(/\s+([^\s]*)\s*$/, nbsp + '$1');</span>
   });
 }
@@ -4041,7 +4041,7 @@ export function <span class="fstat-no" title="function not covered" >removeNativ
     rootElement.querySelectorAll('[loading=lazy]')
   );
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  lazyElements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  lazyElements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    element.removeAttribute('loading');</span>
   });
 }
@@ -4079,7 +4079,7 @@ export function addDelegatedListener(
   type: string,
   listener: Function
 ) {
-  const handler = <span class="fstat-no" title="function not covered" >(e</span>: any) =&gt; {
+  const <span class="fstat-no" title="function not covered" >handler = (e</span>: any) =&gt; {
 <span class="cstat-no" title="statement not covered" >    e = e || window.event;</span>
     let target = <span class="cstat-no" title="statement not covered" >e.target || e.srcElement;</span>
 <span class="cstat-no" title="statement not covered" >    target = target.nodeType === 3 ? target.parentNode : target;</span>
@@ -4116,7 +4116,7 @@ export function <span class="fstat-no" title="function not covered" >smoothScrol
 <span class="cstat-no" title="statement not covered" >  if (duration &lt;= 0 || distance === 0) {</span>
 <span class="cstat-no" title="statement not covered" >    window.scrollTo(window.scrollX, top);</span>
 <span class="cstat-no" title="statement not covered" >    onComplete &amp;&amp; onComplete();</span>
-<span class="cstat-no" title="statement not covered" >    return <span class="fstat-no" title="function not covered" >() =&gt; {</span>};</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >    return () =&gt; {</span>};</span>
   }
 &nbsp;
   let rafId: number | null = <span class="cstat-no" title="statement not covered" >null;</span>
@@ -4124,7 +4124,7 @@ export function <span class="fstat-no" title="function not covered" >smoothScrol
   const startTime = <span class="cstat-no" title="statement not covered" >performance.now();</span>
   const cancelEvents = <span class="cstat-no" title="statement not covered" >['wheel', 'mousedown', 'touchmove', 'keyup'];</span>
 &nbsp;
-  const finish = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >finish = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >    if (finished) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
@@ -4143,7 +4143,7 @@ export function <span class="fstat-no" title="function not covered" >smoothScrol
 <span class="cstat-no" title="statement not covered" >    window.addEventListener(ev, finish, {passive: true});</span>
   }
 &nbsp;
-  const step = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(n</span>ow: number) =&gt; {</span>
+  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >step = (n</span>ow: number) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    if (finished) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
@@ -4168,7 +4168,7 @@ export function <span class="fstat-no" title="function not covered" >smoothScrol
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -3169,7 +3169,7 @@ export class WebGlImageSequence {
    * if you want canvasImageSequennce to smoothly interpolate between large
    * deltas between the target and current frames.
    */
-<span class="cstat-no" title="statement not covered" >  public lerpAmount = 1;</span>
+  public lerpAmount = <span class="cstat-no" title="statement not covered" >1;</span>
 &nbsp;
   /**
    * A flag to note whether the canvas-image-sequence is being "played" using
@@ -3297,7 +3297,7 @@ export class WebGlImageSequence {
       // Ensure we use smart resize here because resizing canvas will make
       // it flash (due to clearing the canvas).
       on: 'smartResize',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.resize();</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        this.flush(); // Make a empty call to clear the memoize cache.</span>
@@ -3318,7 +3318,7 @@ export class WebGlImageSequence {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: window,
       on: 'smartResize',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.resizeImageSets();</span>
       },
       id: 'image-set-resize',
@@ -3389,7 +3389,7 @@ export class WebGlImageSequence {
 <span class="cstat-no" title="statement not covered" >    if (newSet !== this.activeImageSet) {</span>
 <span class="cstat-no" title="statement not covered" >      this.loadNewSet(this.imageSets);</span>
       // Autoload the content.
-<span class="cstat-no" title="statement not covered" >      this.load().then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.load().<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
         // Set last frame to null to allow redrawing.
 <span class="cstat-no" title="statement not covered" >        this.lastDrawSource = null;</span>
 <span class="cstat-no" title="statement not covered" >        this.fps.lock(false);</span>
@@ -3406,16 +3406,16 @@ export class WebGlImageSequence {
     // If there is no matching imageSet there is nothing to load.
 <span class="cstat-no" title="statement not covered" >    if (!this.blobLoader || !this.activeImageSet) {</span>
       // Defer resolution.
-<span class="cstat-no" title="statement not covered" >      window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        this.readyPromise.resolve();</span>
       });
 <span class="cstat-no" title="statement not covered" >      return this.readyPromise.getPromise();</span>
     }
 &nbsp;
-    const loadAllBlobs = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.blobLoader!.load().then(<span class="fstat-no" title="function not covered" >(r</span>esults) =&gt; {</span>
+    const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >loadAllBlobs = () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.blobLoader!.load().<span class="fstat-no" title="function not covered" >then((r</span>esults) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.blobCache = results;</span>
-<span class="cstat-no" title="statement not covered" >        this.setImageDimensions().then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        this.setImageDimensions().<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          this.blobLoader!.dispose();</span>
 <span class="cstat-no" title="statement not covered" >          this.blobLoader = null;</span>
 <span class="cstat-no" title="statement not covered" >          this.readyPromise.resolve(results);</span>
@@ -3470,7 +3470,7 @@ export class WebGlImageSequence {
     sources: Array&lt;WebGlImageSequenceImageSet&gt;
   ): WebGlImageSequenceImageSet {
     const matchingSouces: Array&lt;WebGlImageSequenceImageSet&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
-<span class="cstat-no" title="statement not covered" >    sources.forEach(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    sources.<span class="fstat-no" title="function not covered" >forEach((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!source.when) {</span>
 <span class="cstat-no" title="statement not covered" >        matchingSouces.push(source);</span>
       } else {
@@ -3484,7 +3484,7 @@ export class WebGlImageSequence {
    * Makes a deletable image clone.
    */
 <span class="fstat-no" title="function not covered" >  makeImage(s</span>ource: string): Promise&lt;HTMLImageElement | null&gt; {
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!source || !this.blobCache[source]) {</span>
 <span class="cstat-no" title="statement not covered" >        resolve(null);</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
@@ -3492,7 +3492,7 @@ export class WebGlImageSequence {
 &nbsp;
       // Remove the objectURL Blob from locale cache.
 <span class="cstat-no" title="statement not covered" >      URL.revokeObjectURL(this.cacheImage.src);</span>
-<span class="cstat-no" title="statement not covered" >      this.cacheImage.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.cacheImage.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.cacheImage);</span>
       };
 &nbsp;
@@ -3506,12 +3506,12 @@ export class WebGlImageSequence {
    * Assumes all images are uniform size.
    */
   private <span class="fstat-no" title="function not covered" >setImageDimensions(): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
       const source = <span class="cstat-no" title="statement not covered" >this.activeImageSet!.images[0];</span>
       const blob = <span class="cstat-no" title="statement not covered" >this.blobCache[source];</span>
 &nbsp;
       // Generate an image from teh first blob.
-<span class="cstat-no" title="statement not covered" >      dom.makeImageFromBlob(blob).then(<span class="fstat-no" title="function not covered" >(i</span>mage) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      dom.makeImageFromBlob(blob).<span class="fstat-no" title="function not covered" >then((i</span>mage) =&gt; {</span>
         const bitMapsLoaded = <span class="cstat-no" title="statement not covered" >!image.naturalWidth;</span>
 <span class="cstat-no" title="statement not covered" >        this.imageNaturalHeight = bitMapsLoaded</span>
           ? image.height
@@ -3612,7 +3612,7 @@ export class WebGlImageSequence {
 <span class="cstat-no" title="statement not covered" >      diff = Math.abs(this.targetFrame - this.currentFrame);</span>
       const precision = <span class="cstat-no" title="statement not covered" >0.001;</span>
 <span class="cstat-no" title="statement not covered" >      if (diff &gt;= precision) {</span>
-<span class="cstat-no" title="statement not covered" >        window.requestAnimationFrame(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        window.<span class="fstat-no" title="function not covered" >requestAnimationFrame(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          this.renderFrame(this.targetFrame);</span>
         });
       }
@@ -3652,7 +3652,7 @@ export class WebGlImageSequence {
 &nbsp;
     // If this was called at a rate exceeding the fps limit.
 <span class="cstat-no" title="statement not covered" >    if (!this.fps.canRun()) {</span>
-<span class="cstat-no" title="statement not covered" >      this.fps.schedule(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.fps.<span class="fstat-no" title="function not covered" >schedule(() =&gt; {</span></span>
         // Force a draw.  This ensures that even with FPS limiting,
         // the very last draw call is always rendered.
 <span class="cstat-no" title="statement not covered" >        this.lastDrawSource = null;</span>
@@ -3896,7 +3896,7 @@ export class WebGlImageSequence {
    */
 <span class="fstat-no" title="function not covered" >  play(f</span>rom: number, to: number, duration: number): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    this.stop();</span>
-<span class="cstat-no" title="statement not covered" >    this.rafTimer = new RafTimer(<span class="fstat-no" title="function not covered" >(p</span>rogress: number) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.rafTimer = new <span class="fstat-no" title="function not covered" >RafTimer((p</span>rogress: number) =&gt; {</span>
       const interpolatedProgress = <span class="cstat-no" title="statement not covered" >mathf.interpolateRange(</span>
         progress,
         0,
@@ -3908,7 +3908,7 @@ export class WebGlImageSequence {
     });
 <span class="cstat-no" title="statement not covered" >    this.rafTimer.setDuration(duration);</span>
 <span class="cstat-no" title="statement not covered" >    this.playDefer = new Defer();</span>
-<span class="cstat-no" title="statement not covered" >    this.rafTimer.onComplete(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.rafTimer.<span class="fstat-no" title="function not covered" >onComplete(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.isPlaying = false;</span>
 <span class="cstat-no" title="statement not covered" >      this.playDefer!.resolve();</span>
 <span class="cstat-no" title="statement not covered" >      this.rafTimer!.dispose();</span>
@@ -3961,7 +3961,7 @@ export class WebGlImageSequence {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

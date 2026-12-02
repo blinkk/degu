@@ -796,7 +796,7 @@ export class Datguif {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  runUpdate() {</span>
-<span class="cstat-no" title="statement not covered" >    this.updateCallbacks.forEach(<span class="fstat-no" title="function not covered" >(c</span>allback) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.updateCallbacks.<span class="fstat-no" title="function not covered" >forEach((c</span>allback) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      callback();</span>
     });
   }
@@ -840,7 +840,7 @@ export class Datguif {
    * Checks if a folder of a given name already exists.
    */
 <span class="fstat-no" title="function not covered" >  folderExists(f</span>olderName: string): boolean {
-    const folder = <span class="cstat-no" title="statement not covered" >this.folders.filter(<span class="fstat-no" title="function not covered" >(f</span>) =&gt; {</span>
+    const folder = <span class="cstat-no" title="statement not covered" >this.folders.<span class="fstat-no" title="function not covered" >filter((f</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return f.name === folderName;</span>
     })[0];
 &nbsp;
@@ -848,7 +848,7 @@ export class Datguif {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  getFolder(f</span>olderName: string): DatGuifFolder {
-    const folder = <span class="cstat-no" title="statement not covered" >this.folders.filter(<span class="fstat-no" title="function not covered" >(f</span>) =&gt; {</span>
+    const folder = <span class="cstat-no" title="statement not covered" >this.folders.<span class="fstat-no" title="function not covered" >filter((f</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return f.name === folderName;</span>
     })[0];
 &nbsp;
@@ -886,7 +886,7 @@ export class Datguif {
         color.colorRgbToRgb(value)
       );
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      folder.gui.addColor(colorObj, config.keyName).onChange(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      folder.gui.addColor(colorObj, config.keyName).<span class="fstat-no" title="function not covered" >onChange(() =&gt; {</span></span>
         // // Convert it back.
         const converted = <span class="cstat-no" title="statement not covered" >{</span>
           r: color.rgbToNormalizedRgb(colorObj[config.keyName])[0],
@@ -904,7 +904,7 @@ export class Datguif {
 &nbsp;
     // Support for #FFFFFF type colors.
 <span class="cstat-no" title="statement not covered" >    if (is.cssHex(value)) {</span>
-<span class="cstat-no" title="statement not covered" >      folder.gui.addColor(obj, config.keyName).onChange(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      folder.gui.addColor(obj, config.keyName).<span class="fstat-no" title="function not covered" >onChange(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        config.callback &amp;&amp; config.callback();</span>
 <span class="cstat-no" title="statement not covered" >        this.runUpdate();</span>
       });
@@ -912,7 +912,7 @@ export class Datguif {
     }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (is.defined(config.options)) {</span>
-<span class="cstat-no" title="statement not covered" >      folder.gui.add(obj, config.keyName, config.options).onChange(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      folder.gui.add(obj, config.keyName, config.options).<span class="fstat-no" title="function not covered" >onChange(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        config.callback &amp;&amp; config.callback();</span>
 <span class="cstat-no" title="statement not covered" >        this.runUpdate();</span>
       });
@@ -923,14 +923,14 @@ export class Datguif {
 <span class="cstat-no" title="statement not covered" >      folder.gui</span>
         .add(obj, config.keyName, +config.min!, +config.max!)
         .step(config.step || 0.1)
-        .onChange(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+        .<span class="fstat-no" title="function not covered" >onChange(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          config.callback &amp;&amp; config.callback();</span>
 <span class="cstat-no" title="statement not covered" >          this.runUpdate();</span>
         });
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    folder.gui.add(obj, config.keyName).onChange(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    folder.gui.add(obj, config.keyName).<span class="fstat-no" title="function not covered" >onChange(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      config.callback &amp;&amp; config.callback();</span>
 <span class="cstat-no" title="statement not covered" >      this.runUpdate();</span>
     });
@@ -944,7 +944,7 @@ export class Datguif {
 <span class="cstat-no" title="statement not covered" >    this.gui.remember(obj);</span>
 <span class="cstat-no" title="statement not covered" >    for (const key in obj) {</span>
       // Check if this key should be displayed.
-      const config = <span class="cstat-no" title="statement not covered" >mapping.filter(<span class="fstat-no" title="function not covered" >(c</span>) =&gt; {</span>
+      const config = <span class="cstat-no" title="statement not covered" >mapping.<span class="fstat-no" title="function not covered" >filter((c</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return c.keyName === key;</span>
       })[0];
 &nbsp;
@@ -961,7 +961,7 @@ export class Datguif {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

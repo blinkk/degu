@@ -911,12 +911,12 @@ export class ImageLoader {
    * Begins loading all images.
    */
 <span class="fstat-no" title="function not covered" >  load(): Promise&lt;Object&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
-      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.map(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
+      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.<span class="fstat-no" title="function not covered" >map((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return this.fetchImage(source);</span>
       });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      Promise.all(promises).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      Promise.all(promises).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.images);</span>
       });
     });
@@ -962,12 +962,12 @@ export class ImageLoader {
    * @param retryCount
    */
 <span class="fstat-no" title="function not covered" >  ping(): Promise&lt;Array&lt;string&gt;&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
-      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.map(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
+      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.<span class="fstat-no" title="function not covered" >map((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return this.pingSource(source);</span>
       });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      Promise.all(promises).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      Promise.all(promises).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.imageSources);</span>
       });
     });
@@ -980,8 +980,8 @@ export class ImageLoader {
    * memory.
    */
 <span class="fstat-no" title="function not covered" >  pingSource(s</span>ource: string, retryCount = <span class="branch-0 cbranch-no" title="branch not covered" >0): Promise&lt;string&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve, reject) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >      fetch(source).then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve, reject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      fetch(source).<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {</span>
         // If status was not okay retry.
 <span class="cstat-no" title="statement not covered" >        if (!response.ok) {</span>
 <span class="cstat-no" title="statement not covered" >          retryCount++;</span>
@@ -1003,9 +1003,9 @@ export class ImageLoader {
    * @param retryCount The current retry count.
    */
 <span class="fstat-no" title="function not covered" >  fetchImage(s</span>ource: string, retryCount = <span class="branch-0 cbranch-no" title="branch not covered" >0): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      fetch(source)</span>
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           // If status was not okay retry.
 <span class="cstat-no" title="statement not covered" >          if (!response.ok) {</span>
 <span class="cstat-no" title="statement not covered" >            retryCount++;</span>
@@ -1017,7 +1017,7 @@ export class ImageLoader {
           }
 <span class="cstat-no" title="statement not covered" >          return response.blob();</span>
         })
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           const blob = <span class="cstat-no" title="statement not covered" >response;</span>
           const img = <span class="cstat-no" title="statement not covered" >document.createElement('img');</span>
 &nbsp;
@@ -1029,19 +1029,19 @@ export class ImageLoader {
 <span class="cstat-no" title="statement not covered" >            img.decoding = 'async';</span>
 <span class="cstat-no" title="statement not covered" >            img</span>
               .decode()
-              .then(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+              .<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >                this.images[source] = img;</span>
 <span class="cstat-no" title="statement not covered" >                this.onEachImageLoaded &amp;&amp; this.onEachImageLoaded(source, img);</span>
 <span class="cstat-no" title="statement not covered" >                resolve();</span>
               })
-              .catch(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+              .<span class="fstat-no" title="function not covered" >catch(() =&gt; {</span>
                 // console.log('error', Error);, then later,
                 // throw new Error(error);
                 // Usually when there is an error thrown it's
                 // because this image couldn't be decoded
                 // in a regular manner so we fall back again
                 // to loading it normally.
-<span class="cstat-no" title="statement not covered" >                img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >                img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >                  this.images[source] = img;</span>
 <span class="cstat-no" title="statement not covered" >                  this.onEachImageLoaded &amp;&amp; this.onEachImageLoaded(source, img);</span>
 <span class="cstat-no" title="statement not covered" >                  resolve();</span>
@@ -1049,7 +1049,7 @@ export class ImageLoader {
 <span class="cstat-no" title="statement not covered" >                img.src = URL.createObjectURL(blob);</span>
               });
           } else {
-<span class="cstat-no" title="statement not covered" >            img.onload = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >            img.<span class="fstat-no" title="function not covered" >onload = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >              this.images[source] = img;</span>
 <span class="cstat-no" title="statement not covered" >              this.onEachImageLoaded &amp;&amp; this.onEachImageLoaded(source, img);</span>
 <span class="cstat-no" title="statement not covered" >              resolve();</span>
@@ -1065,12 +1065,12 @@ export class ImageLoader {
    * has only partial support at the moment.
    */
 <span class="fstat-no" title="function not covered" >  loadImageBitmaps() {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
-      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.map(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
+      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.<span class="fstat-no" title="function not covered" >map((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return this.fetchImageBitmap(source);</span>
       });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      Promise.all(promises).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      Promise.all(promises).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.images);</span>
       });
     });
@@ -1088,9 +1088,9 @@ export class ImageLoader {
    * @see https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap
    */
 <span class="fstat-no" title="function not covered" >  fetchImageBitmap(s</span>ource: string, retryCount = <span class="branch-0 cbranch-no" title="branch not covered" >0): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      fetch(source)</span>
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           // If status was not okay retry.
 <span class="cstat-no" title="statement not covered" >          if (!response.ok) {</span>
 <span class="cstat-no" title="statement not covered" >            retryCount++;</span>
@@ -1102,8 +1102,8 @@ export class ImageLoader {
           }
 <span class="cstat-no" title="statement not covered" >          return response.blob();</span>
         })
-        .then(<span class="fstat-no" title="function not covered" >(b</span>lobData) =&gt; <span class="cstat-no" title="statement not covered" >createImageBitmap(blobData))</span>
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((b</span>lobData) =&gt; <span class="cstat-no" title="statement not covered" >createImageBitmap(blobData))</span>
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           const blob = <span class="cstat-no" title="statement not covered" >response;</span>
 <span class="cstat-no" title="statement not covered" >          this.images[source] = blob;</span>
 <span class="cstat-no" title="statement not covered" >          this.onEachImageLoaded &amp;&amp; this.onEachImageLoaded(source, blob);</span>
@@ -1133,9 +1133,9 @@ export class ImageLoader {
       const item = <span class="cstat-no" title="statement not covered" >this.images[key];</span>
 <span class="cstat-no" title="statement not covered" >      if (item instanceof ImageBitmap) {</span>
 <span class="cstat-no" title="statement not covered" >        item.close();</span>
-<span class="cstat-no" title="statement not covered" >      } else if (typeof item === 'string') {</span>
+      } else <span class="cstat-no" title="statement not covered" >if (typeof item === 'string') {</span>
 <span class="cstat-no" title="statement not covered" >        URL.revokeObjectURL(item);</span>
-<span class="cstat-no" title="statement not covered" >      } else if (item instanceof HTMLImageElement) {</span>
+      } else <span class="cstat-no" title="statement not covered" >if (item instanceof HTMLImageElement) {</span>
 <span class="cstat-no" title="statement not covered" >        dom.deleteImage(item);</span>
       }
     }
@@ -1150,7 +1150,7 @@ export class ImageLoader {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Css Var Interpolate Sample 2</title>
-  <script type="module" crossorigin src="/degu/examples/assets/index-DjFDOqkN.js"></script>
-  <link rel="stylesheet" crossorigin href="/degu/examples/assets/index-D04bHpmi.css">
+  <script type="module" crossorigin src="/degu/examples/assets/scripts-CIlBV1cP.js"></script>
+  <link rel="stylesheet" crossorigin href="/degu/examples/assets/scripts-rOzkVpZR.css">
 </head>
 <body init-sample="cssVarInterpolateSample2">
   <a href="index.html">Back to home</a>
@@ -17,26 +17,7 @@
     Try scrolling down and you will see that when the container is out of view,
     no updates are applied. (check the console to see if css variables are updated).
   </p>
-  <style>
-      .container {
-        position: relative;
-        background-color: var(--background);
-      }
-      .special_ball {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 50px;
-            height: 50px;
-            background-color: green;
-            border-radius: 50%;
-            transform: translateX(calc(var(--x))) translateY(var(--y));
-      }
-      #range {
-        position: fixed;
-        z-index: 100;
-      }
-  </style>
+  <style>.container{background-color:var(--background);position:relative}.special_ball{width:50px;height:50px;transform:translateX(calc(var(--x))) translateY(var(--y));background-color:green;border-radius:50%;position:absolute;top:0;left:0}#range{z-index:100;position:fixed}</style>
 
   <input id="range" type="range" name="points" step="0.01" min="0" max="1" style="width: 500px;">
 

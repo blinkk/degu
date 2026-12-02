@@ -1733,27 +1733,27 @@ export class threef {
     // Start loading gltf.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let gltfData: Record&lt;string, any&gt; = <span class="cstat-no" title="statement not covered" >{};</span>
-    const gltfFetch = <span class="cstat-no" title="statement not covered" >new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+    const gltfFetch = <span class="cstat-no" title="statement not covered" >new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-<span class="cstat-no" title="statement not covered" >      config.gltfLoader.load(config.gltfPath, <span class="fstat-no" title="function not covered" >(g</span>ltf: any) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      config.gltfLoader.load(config.<span class="fstat-no" title="function not covered" >gltfPath, (g</span>ltf: any) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        gltfData = gltf;</span>
 <span class="cstat-no" title="statement not covered" >        resolve({});</span>
       });
     });
 &nbsp;
     let animationMarkerData = <span class="cstat-no" title="statement not covered" >{};</span>
-    const markerFetch = <span class="cstat-no" title="statement not covered" >new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+    const markerFetch = <span class="cstat-no" title="statement not covered" >new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!config.animationMarkerPath) {</span>
 <span class="cstat-no" title="statement not covered" >        animationMarkerData = {};</span>
 <span class="cstat-no" title="statement not covered" >        resolve({});</span>
       } else {
         // Load the animation export
 <span class="cstat-no" title="statement not covered" >        fetch(config.animationMarkerPath)</span>
-          .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+          .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
 <span class="cstat-no" title="statement not covered" >            return response.json();</span>
           })
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .then(<span class="fstat-no" title="function not covered" >(m</span>arkerData: any) =&gt; {
+          .<span class="fstat-no" title="function not covered" >then((m</span>arkerData: any) =&gt; {
 <span class="cstat-no" title="statement not covered" >            animationMarkerData = markerData;</span>
 <span class="cstat-no" title="statement not covered" >            resolve({});</span>
           });
@@ -1761,7 +1761,7 @@ export class threef {
     });
 &nbsp;
     // Merge out the data.
-<span class="cstat-no" title="statement not covered" >    Promise.all([gltfFetch, markerFetch]).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    Promise.all([gltfFetch, markerFetch]).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      gltfData['animationMarkers'] = animationMarkerData;</span>
 <span class="cstat-no" title="statement not covered" >      defer.resolve(gltfData);</span>
     });
@@ -1958,10 +1958,10 @@ export class threef {
     const center = <span class="cstat-no" title="statement not covered" >threef.toScreenXY(object.position, camera, width, height);</span>
 &nbsp;
     // console.log(object.position, camera);
-    const xs = <span class="cstat-no" title="statement not covered" >cornerPositions.map(<span class="fstat-no" title="function not covered" >(x</span>y) =&gt; {</span>
+    const xs = <span class="cstat-no" title="statement not covered" >cornerPositions.<span class="fstat-no" title="function not covered" >map((x</span>y) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return xy.x;</span>
     });
-    const ys = <span class="cstat-no" title="statement not covered" >cornerPositions.map(<span class="fstat-no" title="function not covered" >(x</span>y) =&gt; {</span>
+    const ys = <span class="cstat-no" title="statement not covered" >cornerPositions.<span class="fstat-no" title="function not covered" >map((x</span>y) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return xy.y;</span>
     });
 &nbsp;
@@ -2321,7 +2321,7 @@ export class threef {
     name: string,
     animationClips: Array&lt;THREE.AnimationClip&gt;
   ) {
-<span class="cstat-no" title="statement not covered" >    return animationClips.filter(<span class="fstat-no" title="function not covered" >(a</span>nimationClip: THREE.AnimationClip) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return animationClips.<span class="fstat-no" title="function not covered" >filter((a</span>nimationClip: THREE.AnimationClip) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return animationClip.name === name;</span>
     })[0];
   }
@@ -2355,7 +2355,7 @@ export class threef {
     execution: Function,
     scene: THREE.Scene
   ) {
-<span class="cstat-no" title="statement not covered" >    scene.traverse(<span class="fstat-no" title="function not covered" >(c</span>hild) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    scene.<span class="fstat-no" title="function not covered" >traverse((c</span>hild) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (matchCondition(child)) {</span>
 <span class="cstat-no" title="statement not covered" >        execution(child);</span>
       }
@@ -2427,7 +2427,7 @@ export class threef {
 <span class="cstat-no" title="statement not covered" >      dictionary[key] = [];</span>
     }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    scene.traverse(<span class="fstat-no" title="function not covered" >(c</span>hild) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    scene.<span class="fstat-no" title="function not covered" >traverse((c</span>hild) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      dictionary.byName[child.name] = child;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      if (child.name.startsWith('text-')) {</span>
@@ -2459,7 +2459,7 @@ export class threef {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  static f</span>indSceneByName(name: string, scenes: Array&lt;THREE.Scene&gt;) {
-    const scene = <span class="cstat-no" title="statement not covered" >scenes.filter(<span class="fstat-no" title="function not covered" >(s</span>cene) =&gt; {</span>
+    const scene = <span class="cstat-no" title="statement not covered" >scenes.<span class="fstat-no" title="function not covered" >filter((s</span>cene) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return scene.name === name;</span>
     })[0];
 &nbsp;
@@ -2473,7 +2473,7 @@ export class threef {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

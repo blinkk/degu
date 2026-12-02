@@ -1169,7 +1169,7 @@ export class AttributeHighlighter {
   private config: AttributeHighlighterConfig;
 &nbsp;
   // A list of all highlighters on the page.
-<span class="cstat-no" title="statement not covered" >  private highlighters: HighlightElementGroup[] = [];</span>
+  private highlighters: HighlightElementGroup[] = <span class="cstat-no" title="statement not covered" >[];</span>
 &nbsp;
   private raf: Raf;
 &nbsp;
@@ -1242,7 +1242,7 @@ export class AttributeHighlighter {
     }
 &nbsp;
     // Search for an existing highlightEl containing this attribute.
-    const spacerElGroup = <span class="cstat-no" title="statement not covered" >this.highlighters.filter(<span class="fstat-no" title="function not covered" >(h</span>) =&gt; {</span>
+    const spacerElGroup = <span class="cstat-no" title="statement not covered" >this.highlighters.<span class="fstat-no" title="function not covered" >filter((h</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return ~h.attributeEls.indexOf(attributeEl);</span>
     })[0];
 &nbsp;
@@ -1294,11 +1294,11 @@ export class AttributeHighlighter {
 <span class="cstat-no" title="statement not covered" >      this.attributeWatcher.add({</span>
         element: spacerEl,
         on: ['mousedown'],
-        callback: <span class="fstat-no" title="function not covered" >(e</span>: Event) =&gt; {
+<span class="fstat-no" title="function not covered" >        callback: (e</span>: Event) =&gt; {
 <span class="cstat-no" title="statement not covered" >          e.preventDefault();</span>
 <span class="cstat-no" title="statement not covered" >          e.stopPropagation();</span>
 <span class="cstat-no" title="statement not covered" >          this.raf.stop();</span>
-<span class="cstat-no" title="statement not covered" >          window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >          window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >            attributeEl.classList.add('attribute-highlighter-active');</span>
           });
         },
@@ -1307,11 +1307,11 @@ export class AttributeHighlighter {
 <span class="cstat-no" title="statement not covered" >      this.attributeWatcher.add({</span>
         element: spacerEl,
         on: ['mouseup'],
-        callback: <span class="fstat-no" title="function not covered" >(e</span>: Event) =&gt; {
+<span class="fstat-no" title="function not covered" >        callback: (e</span>: Event) =&gt; {
 <span class="cstat-no" title="statement not covered" >          e.preventDefault();</span>
 <span class="cstat-no" title="statement not covered" >          e.stopPropagation();</span>
 <span class="cstat-no" title="statement not covered" >          attributeEl.classList.remove('attribute-highlighter-active');</span>
-<span class="cstat-no" title="statement not covered" >          window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >          window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >            this.raf.start();</span>
           }, 100);
         },
@@ -1326,7 +1326,7 @@ export class AttributeHighlighter {
 <span class="cstat-no" title="statement not covered" >      el.parentElement!.appendChild(spacerEl);</span>
     } else {
       // Update.
-<span class="cstat-no" title="statement not covered" >      this.highlighters.forEach(<span class="fstat-no" title="function not covered" >(h</span>) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.highlighters.<span class="fstat-no" title="function not covered" >forEach((h</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (~h.attributeEls.indexOf(attributeEl)) {</span>
 <span class="cstat-no" title="statement not covered" >          h.attributeEls.push(attributeEl);</span>
         }
@@ -1334,7 +1334,7 @@ export class AttributeHighlighter {
     }
 &nbsp;
     // Avoid overlap.
-<span class="cstat-no" title="statement not covered" >    this.highlighters.forEach(<span class="fstat-no" title="function not covered" >(a</span>Highlighter) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.highlighters.<span class="fstat-no" title="function not covered" >forEach((a</span>Highlighter) =&gt; {</span>
       const a = <span class="cstat-no" title="statement not covered" >aHighlighter.highlighterEl;</span>
       const isOverlapping = <span class="cstat-no" title="statement not covered" >dom.isOverlapping(a, spacerEl);</span>
 <span class="cstat-no" title="statement not covered" >      if (isOverlapping) {</span>
@@ -1355,15 +1355,15 @@ export class AttributeHighlighter {
 <span class="cstat-no" title="statement not covered" >    this.attributeWatcher.removeAll();</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    [].forEach.call(</span>
-      document.querySelectorAll(this.config.scopeQuerySelector),
-<span class="fstat-no" title="function not covered" >      (e</span>l: HTMLDivElement) =&gt; {
+      document.querySelectorAll(this.config.scopeQuerySelector<span class="fstat-no" title="function not covered" >),</span>
+      (el: HTMLDivElement) =&gt; {
         // Look for attributes.
-<span class="cstat-no" title="statement not covered" >        this.config.attributes.forEach(<span class="fstat-no" title="function not covered" >(a</span>ttribute) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >        this.config.attributes.<span class="fstat-no" title="function not covered" >forEach((a</span>ttribute) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          if (is.string(attribute)) {</span>
             const attr = <span class="cstat-no" title="statement not covered" >attribute as string;</span>
 <span class="cstat-no" title="statement not covered" >            [].forEach.call(</span>
-              el.querySelectorAll(`[${attribute}]`),
-<span class="fstat-no" title="function not covered" >              (a</span>ttributeEl: HTMLDivElement) =&gt; {
+              el.querySelectorAll(`[${attribute}]`<span class="fstat-no" title="function not covered" >),</span>
+              (attributeEl: HTMLDivElement) =&gt; {
 <span class="cstat-no" title="statement not covered" >                this.createHighlighter(el, attributeEl, attr, false);</span>
               }
             );
@@ -1373,8 +1373,8 @@ export class AttributeHighlighter {
             const attrValue = <span class="cstat-no" title="statement not covered" >attr.attribute;</span>
             const query = <span class="cstat-no" title="statement not covered" >attr.querySelector;</span>
 <span class="cstat-no" title="statement not covered" >            [].forEach.call(</span>
-              el.querySelectorAll(`${query}`),
-<span class="fstat-no" title="function not covered" >              (a</span>ttributeEl: HTMLDivElement) =&gt; {
+              el.querySelectorAll(`${query}`<span class="fstat-no" title="function not covered" >),</span>
+              (attributeEl: HTMLDivElement) =&gt; {
 <span class="cstat-no" title="statement not covered" >                this.createHighlighter(el, attributeEl, attrValue, false);</span>
               }
             );
@@ -1382,14 +1382,14 @@ export class AttributeHighlighter {
         });
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        if (this.config.warnMissingAttributes) {</span>
-<span class="cstat-no" title="statement not covered" >          this.config.warnMissingAttributes.forEach(<span class="fstat-no" title="function not covered" >(a</span>ttribute) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >          this.config.warnMissingAttributes.<span class="fstat-no" title="function not covered" >forEach((a</span>ttribute) =&gt; {</span>
             // Highlights missing attributes
             const attr = <span class="cstat-no" title="statement not covered" >attribute as AttributeScopeConfig;</span>
             const attrValue = <span class="cstat-no" title="statement not covered" >attr.attribute;</span>
             const query = <span class="cstat-no" title="statement not covered" >attr.querySelector;</span>
 <span class="cstat-no" title="statement not covered" >            [].forEach.call(</span>
-              el.querySelectorAll(`${query}`),
-<span class="fstat-no" title="function not covered" >              (a</span>ttributeEl: HTMLDivElement) =&gt; {
+              el.querySelectorAll(`${query}`<span class="fstat-no" title="function not covered" >),</span>
+              (attributeEl: HTMLDivElement) =&gt; {
 <span class="cstat-no" title="statement not covered" >                this.createHighlighter(el, attributeEl, attrValue, true);</span>
               }
             );
@@ -1400,7 +1400,7 @@ export class AttributeHighlighter {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >removeHighlighters() {</span>
-<span class="cstat-no" title="statement not covered" >    this.highlighters.forEach(<span class="fstat-no" title="function not covered" >(h</span>ighlighter) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.highlighters.<span class="fstat-no" title="function not covered" >forEach((h</span>ighlighter) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      dom.removeElement(highlighter.highlighterEl);</span>
     });
 <span class="cstat-no" title="statement not covered" >    this.highlighters = [];</span>
@@ -1420,7 +1420,7 @@ export class AttributeHighlighter {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

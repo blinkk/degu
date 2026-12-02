@@ -454,11 +454,11 @@ export class ScrollSmoother {
   private settings: ScrollSmootherConfig;
   private domWatcher: DomWatcher;
   private raf: Raf;
-<span class="cstat-no" title="statement not covered" >  private rootElement: HTMLElement | null = null;</span>
+  private rootElement: HTMLElement | null = <span class="cstat-no" title="statement not covered" >null;</span>
   // The current lerped y position.
-<span class="cstat-no" title="statement not covered" >  private currentY = 0;</span>
+  private currentY = <span class="cstat-no" title="statement not covered" >0;</span>
   // The target y position.
-<span class="cstat-no" title="statement not covered" >  private targetY = 0;</span>
+  private targetY = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
   /*
    * @type ResizeObserver https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
@@ -472,8 +472,8 @@ export class ScrollSmoother {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.domWatcher = new DomWatcher();</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.resizer = new window['ResizeObserver'](</span>
-<span class="fstat-no" title="function not covered" >      (e</span>ntries: Array&lt;ResizeObserverEntry&gt;) =&gt; {
+<span class="cstat-no" title="statement not covered" >    this.resizer = new window[<span class="fstat-no" title="function not covered" >'ResizeObserver'](</span></span>
+      (entries: Array&lt;ResizeObserverEntry&gt;) =&gt; {
 <span class="cstat-no" title="statement not covered" >        for (const entry of entries) {</span>
 <span class="cstat-no" title="statement not covered" >          this.resize(entry.contentRect.height);</span>
         }
@@ -490,14 +490,14 @@ export class ScrollSmoother {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.resize();</span>
 <span class="cstat-no" title="statement not covered" >    this.targetY = window.scrollY;</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.updateScrollPosition(1, 1);</span>
 <span class="cstat-no" title="statement not covered" >      this.raf.start();</span>
     });
   }
 &nbsp;
   public <span class="fstat-no" title="function not covered" >resize(h</span>eight?: number) {
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (!height) {</span>
 <span class="cstat-no" title="statement not covered" >        this.rootElement = this.settings.root;</span>
 <span class="cstat-no" title="statement not covered" >        height = this.rootElement.offsetHeight;</span>
@@ -509,7 +509,7 @@ export class ScrollSmoother {
   private <span class="fstat-no" title="function not covered" >onElementResize(h</span>eight: number) {
     // document.body.style.height = 'auto';
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      document.body.style.height = height + 'px';</span>
 <span class="cstat-no" title="statement not covered" >      this.rootElement!.style.position = 'fixed';</span>
 <span class="cstat-no" title="statement not covered" >      this.rootElement!.style.width = '100%';</span>
@@ -519,7 +519,7 @@ export class ScrollSmoother {
   private <span class="fstat-no" title="function not covered" >onRaf() {</span>
     // Cull unncessary updated based on a precision.
     // Use precision 0, since we don't need subpixels.
-<span class="cstat-no" title="statement not covered" >    this.raf.postWrite(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >postWrite(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.updateScrollPosition(</span>
         this.settings.lerp || 1,
         this.settings.damp || 1
@@ -529,7 +529,7 @@ export class ScrollSmoother {
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onWindowScroll() {</span>
 <span class="cstat-no" title="statement not covered" >    this.raf &amp;&amp;</span>
-      this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.targetY = window.scrollY;</span>
       });
   }
@@ -571,7 +571,7 @@ export class ScrollSmoother {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

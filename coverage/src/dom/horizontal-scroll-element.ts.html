@@ -2035,26 +2035,26 @@ export class HorizontalScrollElement {
   private root: HTMLElement;
   private domWatcher: DomWatcher;
   private mouseState: HorizontalScrollElementMouseState;
-<span class="cstat-no" title="statement not covered" >  private currentX = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private targetX = 0;</span>
+  private currentX = <span class="cstat-no" title="statement not covered" >0;</span>
+  private targetX = <span class="cstat-no" title="statement not covered" >0;</span>
   private rafEv: ElementVisibilityObject;
   private raf: Raf;
-<span class="cstat-no" title="statement not covered" >  private useSnapToClosest = false;</span>
-<span class="cstat-no" title="statement not covered" >  private shouldLeftAlign = false;</span>
+  private useSnapToClosest = <span class="cstat-no" title="statement not covered" >false;</span>
+  private shouldLeftAlign = <span class="cstat-no" title="statement not covered" >false;</span>
   private items: Array&lt;HTMLElement&gt;;
-<span class="cstat-no" title="statement not covered" >  private childrenPositions: Array&lt;HorizontalScrollElementPositions&gt; = [];</span>
-<span class="cstat-no" title="statement not covered" >  private index = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private useSlideDeltaValues = false;</span>
-<span class="cstat-no" title="statement not covered" >  private rootWidth = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private scrollWidth = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private firstItemCenterOffset = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private lastItemCenterOffset = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private slideDeltaValuesElements: Array&lt;Array&lt;HTMLElement&gt;&gt; = [];</span>
-<span class="cstat-no" title="statement not covered" >  private ranFirstEv = false;</span>
-<span class="cstat-no" title="statement not covered" >  private windowWidth = 0;</span>
+  private childrenPositions: Array&lt;HorizontalScrollElementPositions&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
+  private index = <span class="cstat-no" title="statement not covered" >0;</span>
+  private useSlideDeltaValues = <span class="cstat-no" title="statement not covered" >false;</span>
+  private rootWidth = <span class="cstat-no" title="statement not covered" >0;</span>
+  private scrollWidth = <span class="cstat-no" title="statement not covered" >0;</span>
+  private firstItemCenterOffset = <span class="cstat-no" title="statement not covered" >0;</span>
+  private lastItemCenterOffset = <span class="cstat-no" title="statement not covered" >0;</span>
+  private slideDeltaValuesElements: Array&lt;Array&lt;HTMLElement&gt;&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
+  private ranFirstEv = <span class="cstat-no" title="statement not covered" >false;</span>
+  private windowWidth = <span class="cstat-no" title="statement not covered" >0;</span>
   private dragBounce: number;
-<span class="cstat-no" title="statement not covered" >  private resizing = false;</span>
-<span class="cstat-no" title="statement not covered" >  private itemCount = 0;</span>
+  private resizing = <span class="cstat-no" title="statement not covered" >false;</span>
+  private itemCount = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: HorizontalScrollElementConfig) {
 <span class="cstat-no" title="statement not covered" >    this.root = config.rootElement;</span>
@@ -2072,9 +2072,9 @@ export class HorizontalScrollElement {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: window,
       on: 'smartResize',
-      callback: func.debounce(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      callback: func.<span class="fstat-no" title="function not covered" >debounce(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (config.delayResizeMs) {</span>
-<span class="cstat-no" title="statement not covered" >          window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >          window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >            this.onWindowResize();</span>
           }, +config.delayResizeMs);
         } else {
@@ -2096,8 +2096,8 @@ export class HorizontalScrollElement {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.rafEv = elementVisibility.inview(</span>
       this.root,
-      {},
-<span class="fstat-no" title="function not covered" >      (e</span>lement: HTMLElement, changes: IntersectionObserverEntry) =&gt; {
+      {<span class="fstat-no" title="function not covered" >},</span>
+      (element: HTMLElement, changes: IntersectionObserverEntry) =&gt; {
 <span class="cstat-no" title="statement not covered" >        if (changes.isIntersecting) {</span>
 <span class="cstat-no" title="statement not covered" >          if (!this.ranFirstEv &amp;&amp; !!config.resizeOnFirstEv) {</span>
 <span class="cstat-no" title="statement not covered" >            this.onWindowResize(true);</span>
@@ -2117,7 +2117,7 @@ export class HorizontalScrollElement {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onRaf(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.draw();</span>
     });
   }
@@ -2142,7 +2142,7 @@ export class HorizontalScrollElement {
 <span class="cstat-no" title="statement not covered" >    this.setScrollPosition(dampedTarget);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (this.useSlideDeltaValues) {</span>
-<span class="cstat-no" title="statement not covered" >      this.childrenPositions.forEach(<span class="fstat-no" title="function not covered" >(c</span>hild, i) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.childrenPositions.<span class="fstat-no" title="function not covered" >forEach((c</span>hild, i) =&gt; {</span>
         const current = <span class="cstat-no" title="statement not covered" >this.currentX;</span>
         const delta = <span class="cstat-no" title="statement not covered" >child.centerX - current;</span>
         const percent = <span class="cstat-no" title="statement not covered" >delta / this.rootWidth;</span>
@@ -2166,7 +2166,7 @@ export class HorizontalScrollElement {
         });
 &nbsp;
         // Add the same css value to associated slieDeltaValueElements
-<span class="cstat-no" title="statement not covered" >        this.slideDeltaValuesElements.forEach(<span class="fstat-no" title="function not covered" >(g</span>roup: Array&lt;HTMLElement&gt;) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >        this.slideDeltaValuesElements.<span class="fstat-no" title="function not covered" >forEach((g</span>roup: Array&lt;HTMLElement&gt;) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          dom.setCssVariables(group[i], {</span>
             '--horizontal-scroll-in-x': String(percent),
             '--horizontal-scroll-in-x-half': String(halfPercent),
@@ -2191,7 +2191,7 @@ export class HorizontalScrollElement {
 &nbsp;
   private <span class="fstat-no" title="function not covered" >setupMouseDrag() {</span>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const downHandler = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(e</span>: any) =&gt; {</span>
+    const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >downHandler = (e</span>: any) =&gt; {</span>
       const eventX = (<span class="cstat-no" title="statement not covered" >e.touches &amp;&amp; e.touches[0].clientX) || e.x;</span>
 <span class="cstat-no" title="statement not covered" >      this.mouseState = {</span>
         x: eventX,
@@ -2231,20 +2231,20 @@ export class HorizontalScrollElement {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: this.root,
       on: 'dragover',
-      callback: <span class="fstat-no" title="function not covered" >(e</span>: Event) =&gt; {
+<span class="fstat-no" title="function not covered" >      callback: (e</span>: Event) =&gt; {
 <span class="cstat-no" title="statement not covered" >        e.preventDefault();</span>
       },
     });
 &nbsp;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const moveHandler = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(e</span>: any) =&gt; {</span>
+    const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >moveHandler = (e</span>: any) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (</span>
         !this.mouseState.dragging &amp;&amp;
         this.mouseState.down &amp;&amp;
         this.mouseState.lastX !== this.mouseState.start
       ) {
 <span class="cstat-no" title="statement not covered" >        this.mouseState.dragging = true;</span>
-<span class="cstat-no" title="statement not covered" >        this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          this.root.classList.add('dragging');</span>
         });
       }
@@ -2291,11 +2291,11 @@ export class HorizontalScrollElement {
       },
     });
 &nbsp;
-    const outHandler = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+    const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >outHandler = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (!this.mouseState.down) {</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
       }
-<span class="cstat-no" title="statement not covered" >      this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        this.root.classList.remove('dragging');</span>
       });
 <span class="cstat-no" title="statement not covered" >      this.mouseState.dragging = false;</span>
@@ -2335,8 +2335,8 @@ export class HorizontalScrollElement {
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onWindowResize(i</span>mmediate = <span class="branch-0 cbranch-no" title="branch not covered" >false): void {</span>
 <span class="cstat-no" title="statement not covered" >    this.root.classList.add('resizing');</span>
-<span class="cstat-no" title="statement not covered" >    window.setTimeout(</span>
-<span class="fstat-no" title="function not covered" >      () =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    window.<span class="fstat-no" title="function not covered" >setTimeout(</span></span>
+      () =&gt; {
 <span class="cstat-no" title="statement not covered" >        this.calculateChildPositions();</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        if (this.useSnapToClosest) {</span>
@@ -2366,7 +2366,7 @@ export class HorizontalScrollElement {
     };
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.childrenPositions = [];</span>
-<span class="cstat-no" title="statement not covered" >    this.items.forEach(<span class="fstat-no" title="function not covered" >(c</span>hild) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.items.<span class="fstat-no" title="function not covered" >forEach((c</span>hild) =&gt; {</span>
       const x = <span class="cstat-no" title="statement not covered" >child.offsetLeft;</span>
       const width = <span class="cstat-no" title="statement not covered" >child.offsetWidth;</span>
 &nbsp;
@@ -2446,7 +2446,7 @@ export class HorizontalScrollElement {
 <span class="cstat-no" title="statement not covered" >      this.childrenPositions[this.index].el.classList.add('slide-active');</span>
     } else {
 <span class="cstat-no" title="statement not covered" >      this.raf &amp;&amp;</span>
-        this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+        this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          this.childrenPositions[this.index].el.classList.remove(</span>
             'slide-active'
           );
@@ -2505,7 +2505,7 @@ export class HorizontalScrollElement {
     let index = <span class="cstat-no" title="statement not covered" >-1;</span>
     let distance = <span class="cstat-no" title="statement not covered" >10000;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.childrenPositions.forEach(<span class="fstat-no" title="function not covered" >(p</span>osition, i) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.childrenPositions.<span class="fstat-no" title="function not covered" >forEach((p</span>osition, i) =&gt; {</span>
       const diff = <span class="cstat-no" title="statement not covered" >Math.abs(position.x - x);</span>
 <span class="cstat-no" title="statement not covered" >      if (diff &lt;= distance) {</span>
 <span class="cstat-no" title="statement not covered" >        index = i;</span>
@@ -2553,7 +2553,7 @@ export class HorizontalScrollElement {
     elementGroups: Array&lt;Array&lt;HTMLElement&gt;&gt;
   ) {
     // Loop through to check each group length matches the number of slides.
-<span class="cstat-no" title="statement not covered" >    this.slideDeltaValuesElements.forEach(<span class="fstat-no" title="function not covered" >(g</span>roup: Array&lt;HTMLElement&gt;) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.slideDeltaValuesElements.<span class="fstat-no" title="function not covered" >forEach((g</span>roup: Array&lt;HTMLElement&gt;) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (group.length !== this.childrenPositions.length) {</span>
 <span class="cstat-no" title="statement not covered" >        throw new Error(</span>
           'The group you pass does not have the same number of elements as slides'
@@ -2578,7 +2578,7 @@ export class HorizontalScrollElement {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

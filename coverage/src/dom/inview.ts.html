@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/118</span>
+                <span class='fraction'>0/117</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/58</span>
+                <span class='fraction'>0/56</span>
             </div>
         
             
@@ -1240,7 +1240,7 @@ import {
   EventManager,
 } from '../ui/events';
 &nbsp;
-export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum <span class="cstat-no" title="statement not covered" >I</span>nviewEvents {</span></span>
+export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum I</span>nviewEvents {</span>
 <span class="cstat-no" title="statement not covered" >  IN = 'in',</span>
 <span class="cstat-no" title="statement not covered" >  IN_ONCE = 'in-once',</span>
 <span class="cstat-no" title="statement not covered" >  OUT = 'out',</span>
@@ -1483,8 +1483,8 @@ export class Inview implements EventDispatcher {
 <span class="fstat-no" title="function not covered" >  private static g</span>atherTargetElements(config: InviewConfig): HTMLElement[] {
     const targetElements = <span class="cstat-no" title="statement not covered" >[config.element];</span>
 <span class="cstat-no" title="statement not covered" >    if (config.childSelector) {</span>
-<span class="cstat-no" title="statement not covered" >      Array.from(config.element.querySelectorAll(config.childSelector)).forEach(</span>
-<span class="fstat-no" title="function not covered" >        (e</span>l) =&gt; <span class="cstat-no" title="statement not covered" >targetElements.push(&lt;HTMLElement&gt;el)</span>
+<span class="cstat-no" title="statement not covered" >      Array.from(config.element.querySelectorAll(config.childSelector)).<span class="fstat-no" title="function not covered" >forEach(</span></span>
+        (el) =&gt; <span class="cstat-no" title="statement not covered" >targetElements.push(&lt;HTMLElement&gt;el)</span>
       );
     }
 <span class="cstat-no" title="statement not covered" >    return targetElements;</span>
@@ -1516,17 +1516,17 @@ export class Inview implements EventDispatcher {
   /**
    * Last known scroll direction. 1 down, -1 up, 0 no direction.
    */
-<span class="cstat-no" title="statement not covered" >  private scrollDirection = 0;</span>
+  private scrollDirection = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
   /**
    * A flag to keep track of whether the element was inview atleast once.
    */
-<span class="cstat-no" title="statement not covered" >  private inOnce = false;</span>
+  private inOnce = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   /**
    * A flag to keep track of in or out state.
    */
-<span class="cstat-no" title="statement not covered" >  private isInState = false;</span>
+  private isInState = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   /**
    * The list of target elements to add inview to.
@@ -1543,7 +1543,7 @@ export class Inview implements EventDispatcher {
    * element, cleared when a RAF loop has run.
    * This will improve performance by culling RAF runs before work is done.
    */
-<span class="cstat-no" title="statement not covered" >  private shouldRun = false;</span>
+  private shouldRun = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   private eventManager: EventManager;
 &nbsp;
@@ -1558,7 +1558,7 @@ export class Inview implements EventDispatcher {
     }
 &nbsp;
     // Assign property values
-<span class="cstat-no" title="statement not covered" >    this.raf = new Raf(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onRaf())</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.raf = new <span class="fstat-no" title="function not covered" >Raf(() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onRaf())</span>;</span>
 <span class="cstat-no" title="statement not covered" >    this.readWrite = new Raf();</span>
 <span class="cstat-no" title="statement not covered" >    this.watcher = new DomWatcher();</span>
 <span class="cstat-no" title="statement not covered" >    this.inviewClassNames = Object.assign(</span>
@@ -1585,8 +1585,8 @@ export class Inview implements EventDispatcher {
 <span class="cstat-no" title="statement not covered" >    if (this.isInState &amp;&amp; !force) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
-<span class="cstat-no" title="statement not covered" >    this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.targetElements.forEach(<span class="fstat-no" title="function not covered" >(e</span>l) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.targetElements.<span class="fstat-no" title="function not covered" >forEach((e</span>l) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        el.classList.remove(this.inviewClassNames.OUT!);</span>
 <span class="cstat-no" title="statement not covered" >        el.classList.add(this.inviewClassNames.IN!);</span>
 &nbsp;
@@ -1621,8 +1621,8 @@ export class Inview implements EventDispatcher {
 <span class="cstat-no" title="statement not covered" >    if (!this.isInState &amp;&amp; !force) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
-<span class="cstat-no" title="statement not covered" >    this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.targetElements.forEach(<span class="fstat-no" title="function not covered" >(e</span>l) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.targetElements.<span class="fstat-no" title="function not covered" >forEach((e</span>l) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        el.classList.add(this.inviewClassNames.OUT!);</span>
 <span class="cstat-no" title="statement not covered" >        el.classList.remove(this.inviewClassNames.IN!);</span>
 <span class="cstat-no" title="statement not covered" >        el.classList.remove(this.inviewClassNames.UP!);</span>
@@ -1658,13 +1658,13 @@ export class Inview implements EventDispatcher {
 <span class="cstat-no" title="statement not covered" >    this.watcher.add({</span>
       element: window,
       on: 'scroll',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onWindowScroll(),</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onWindowScroll(),</span>
       eventOptions: {passive: true},
     });
 <span class="cstat-no" title="statement not covered" >    this.watcher.add({</span>
       element: window,
       on: 'smartResize',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onWindowScroll(),</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onWindowScroll(),</span>
       eventOptions: {passive: true},
     });
   }
@@ -1674,16 +1674,16 @@ export class Inview implements EventDispatcher {
 <span class="cstat-no" title="statement not covered" >    if (this.targetElements.length &lt;= 1) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
-<span class="cstat-no" title="statement not covered" >    this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.targetElements.forEach(<span class="fstat-no" title="function not covered" >(t</span>arget, i) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.targetElements.<span class="fstat-no" title="function not covered" >forEach((t</span>arget, i) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        target.setAttribute('inview-index', `${i}`);</span>
       });
     });
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >readyTargetElements(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.targetElements.forEach(<span class="fstat-no" title="function not covered" >(t</span>arget: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.targetElements.<span class="fstat-no" title="function not covered" >forEach((t</span>arget: HTMLElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        target.classList.add(this.inviewClassNames.READY!);</span>
       });
     });
@@ -1696,11 +1696,11 @@ export class Inview implements EventDispatcher {
       this.config.element,
       intersectionObserverOptions
     );
-<span class="cstat-no" title="statement not covered" >    inviewPromise.then(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.raf.start())</span>;</span>
+<span class="cstat-no" title="statement not covered" >    inviewPromise.<span class="fstat-no" title="function not covered" >then(() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.raf.start())</span>;</span>
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onWindowScroll(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
       // Calculate the scroll direction.
       const scrollY = <span class="cstat-no" title="statement not covered" >window.scrollY;</span>
 <span class="cstat-no" title="statement not covered" >      this.scrollDirection = mathf.direction(this.scrollY, scrollY);</span>
@@ -1721,7 +1721,7 @@ export class Inview implements EventDispatcher {
     }
 <span class="cstat-no" title="statement not covered" >    this.shouldRun = false; // Clear the flag as the iteration is set to run</span>
     // Figure out how much of this element is visible.
-<span class="cstat-no" title="statement not covered" >    this.readWrite.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
       // Since generally, since we think in terms of scrolling down, 0 - 1 would
       // be represented as:
       // 1 ---&gt; top of screen
@@ -1778,7 +1778,7 @@ export class Inview implements EventDispatcher {
         } else {
 <span class="cstat-no" title="statement not covered" >          this.runInviewState(force);</span>
         }
-<span class="cstat-no" title="statement not covered" >      } else if (this.config.downOnlyMode) {</span>
+      } else <span class="cstat-no" title="statement not covered" >if (this.config.downOnlyMode) {</span>
         // This is the percent where the TOP of the element is in the viewport.
         const topPercent = <span class="cstat-no" title="statement not covered" >1 - mathf.inverseLerp(0, wh, box.top, true);</span>
         const bottomPercent = <span class="cstat-no" title="statement not covered" >outPercent;</span>
@@ -1822,7 +1822,7 @@ export class Inview implements EventDispatcher {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

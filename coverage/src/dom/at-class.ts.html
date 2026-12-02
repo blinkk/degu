@@ -531,7 +531,7 @@ export class AtClass {
   /**
    * A cache of all html elements with @ classes on them.
    */
-<span class="cstat-no" title="statement not covered" >  private atClassElements: Set&lt;AtClassElement&gt; = new Set&lt;AtClassElement&gt;();</span>
+  private atClassElements: Set&lt;AtClassElement&gt; = <span class="cstat-no" title="statement not covered" >new Set&lt;AtClassElement&gt;();</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: AtClassConfig) {
 <span class="cstat-no" title="statement not covered" >    this.config = config;</span>
@@ -554,7 +554,7 @@ export class AtClass {
    * within the current root element.
    */
 <span class="fstat-no" title="function not covered" >  scanElements() {</span>
-<span class="cstat-no" title="statement not covered" >    this.config.conditions.forEach(<span class="fstat-no" title="function not covered" >(c</span>ondition) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.conditions.<span class="fstat-no" title="function not covered" >forEach((c</span>ondition) =&gt; {</span>
       const conditionName = <span class="cstat-no" title="statement not covered" >condition[0];</span>
 &nbsp;
       const elements = <span class="cstat-no" title="statement not covered" >Array.from(</span>
@@ -566,7 +566,7 @@ export class AtClass {
 <span class="cstat-no" title="statement not covered" >        elements.push(this.rootElement);</span>
       }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.atClassElements.add(new AtClassElement(element as HTMLElement));</span>
       });
     });
@@ -582,7 +582,7 @@ export class AtClass {
     // remove first and then apply true conditions.
     const trueCases = <span class="cstat-no" title="statement not covered" >[];</span>
     const falseCases = <span class="cstat-no" title="statement not covered" >[];</span>
-<span class="cstat-no" title="statement not covered" >    this.config.conditions.forEach(<span class="fstat-no" title="function not covered" >(c</span>ondition) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.conditions.<span class="fstat-no" title="function not covered" >forEach((c</span>ondition) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (condition[1]()) {</span>
 <span class="cstat-no" title="statement not covered" >        trueCases.push(condition);</span>
       } else {
@@ -590,16 +590,16 @@ export class AtClass {
       }
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    falseCases.forEach(<span class="fstat-no" title="function not covered" >(f</span>alseCase) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    falseCases.<span class="fstat-no" title="function not covered" >forEach((f</span>alseCase) =&gt; {</span>
       const falseCaseName = <span class="cstat-no" title="statement not covered" >falseCase[0];</span>
-<span class="cstat-no" title="statement not covered" >      this.atClassElements.forEach(<span class="fstat-no" title="function not covered" >(a</span>tClassElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.atClassElements.<span class="fstat-no" title="function not covered" >forEach((a</span>tClassElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        atClassElement.removeClassesForCondition(falseCaseName);</span>
       });
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    trueCases.forEach(<span class="fstat-no" title="function not covered" >(t</span>rueCase) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    trueCases.<span class="fstat-no" title="function not covered" >forEach((t</span>rueCase) =&gt; {</span>
       const trueCaseName = <span class="cstat-no" title="statement not covered" >trueCase[0];</span>
-<span class="cstat-no" title="statement not covered" >      this.atClassElements.forEach(<span class="fstat-no" title="function not covered" >(a</span>tClassElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.atClassElements.<span class="fstat-no" title="function not covered" >forEach((a</span>tClassElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        atClassElement.addClassesForCondition(trueCaseName);</span>
       });
     });
@@ -628,14 +628,14 @@ class AtClassElement {
    *   mobile: [orange],
    * }
    */
-<span class="cstat-no" title="statement not covered" >  private conditionToClassNames: Record&lt;string, string[]&gt; = {};</span>
+  private conditionToClassNames: Record&lt;string, string[]&gt; = <span class="cstat-no" title="statement not covered" >{};</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(e</span>lement: HTMLElement) {
 <span class="cstat-no" title="statement not covered" >    this.element = element;</span>
     const classNames = <span class="cstat-no" title="statement not covered" >element.className.split(' ');</span>
 &nbsp;
     // Create the conditionToClassName record.
-<span class="cstat-no" title="statement not covered" >    classNames.forEach(<span class="fstat-no" title="function not covered" >(c</span>lassName: string) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    classNames.<span class="fstat-no" title="function not covered" >forEach((c</span>lassName: string) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (className.includes('@')) {</span>
         const classNameParts = <span class="cstat-no" title="statement not covered" >className.split('@');</span>
         const conditionName = <span class="cstat-no" title="statement not covered" >classNameParts[1];</span>
@@ -670,7 +670,7 @@ class AtClassElement {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

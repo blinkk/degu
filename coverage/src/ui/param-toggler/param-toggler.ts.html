@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/82</span>
+                <span class='fraction'>0/81</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/34</span>
+                <span class='fraction'>0/32</span>
             </div>
         
             
@@ -595,7 +595,7 @@
 import {DomWatcher} from '../../dom/dom-watcher';
 import * as urlParams from '../../dom/url-params';
 &nbsp;
-export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum <span class="cstat-no" title="statement not covered" >P</span>aramTogglerType {</span></span>
+export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >enum P</span>aramTogglerType {</span>
   // Future support.
   // SELECT = 'select',
 <span class="cstat-no" title="statement not covered" >  BOOL = 'bool',</span>
@@ -662,11 +662,11 @@ export class ParamToggler {
   private mainPanelRefreshButton: HTMLElement;
   private mainPanelCloseButton: HTMLElement;
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  private nameSpace = 'degu-param-toggler';</span>
+  private nameSpace = <span class="cstat-no" title="statement not covered" >'degu-param-toggler';</span>
   private watcher: DomWatcher;
   // A list of keycodes that are currently pressed.
-<span class="cstat-no" title="statement not covered" >  private keyMapping: string[] = [];</span>
-<span class="cstat-no" title="statement not covered" >  private initialized = false;</span>
+  private keyMapping: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
+  private initialized = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: ParamTogglerConfig) {
 <span class="cstat-no" title="statement not covered" >    this.config = config;</span>
@@ -717,7 +717,7 @@ export class ParamToggler {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >listenToKeyEvents() {</span>
-<span class="cstat-no" title="statement not covered" >    document.addEventListener('keydown', <span class="fstat-no" title="function not covered" >(e</span>vent) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    document.addEventListener(<span class="fstat-no" title="function not covered" >'keydown', (e</span>vent) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!~this.keyMapping.indexOf(event.key)) {</span>
 <span class="cstat-no" title="statement not covered" >        this.keyMapping.push(event.key);</span>
       }
@@ -735,13 +735,13 @@ export class ParamToggler {
 <span class="cstat-no" title="statement not covered" >            this.init();</span>
           }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >          window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >          window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >            this.open(true);</span>
           });
         }
       }
     });
-<span class="cstat-no" title="statement not covered" >    document.addEventListener('keyup', <span class="fstat-no" title="function not covered" >(e</span>vent) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    document.addEventListener(<span class="fstat-no" title="function not covered" >'keyup', (e</span>vent) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (~this.keyMapping.indexOf(event.key)) {</span>
 <span class="cstat-no" title="statement not covered" >        this.keyMapping.splice(this.keyMapping.indexOf(event.key), 1);</span>
       }
@@ -767,7 +767,7 @@ export class ParamToggler {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >draw() {</span>
-<span class="cstat-no" title="statement not covered" >    this.config.fields.forEach(<span class="fstat-no" title="function not covered" >(f</span>ield) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.fields.<span class="fstat-no" title="function not covered" >forEach((f</span>ield) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (field.element) {</span>
 <span class="cstat-no" title="statement not covered" >        dom.removeElement(field.element);</span>
       }
@@ -834,7 +834,7 @@ export class ParamToggler {
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onRefreshClick() {</span>
     let params = <span class="cstat-no" title="statement not covered" >new URLSearchParams(window.location.search);</span>
-<span class="cstat-no" title="statement not covered" >    this.config.fields.forEach(<span class="fstat-no" title="function not covered" >(f</span>ield) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.fields.<span class="fstat-no" title="function not covered" >forEach((f</span>ield) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (field.paramType === ParamTogglerType.BOOL) {</span>
         const el = <span class="cstat-no" title="statement not covered" >document.getElementById(</span>
           `${this.nameSpace}-${field.paramName}`
@@ -862,7 +862,7 @@ export class ParamToggler {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

@@ -5,33 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Text Split</title>
-  <style>
-    @keyframes textIn {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-      }
-
-      .splitter {
-          opacity: 0;
-      }
-      .splitter.text-split-set {
-          opacity: 1;
-      }
-
-      .splitter span {
-        position: relative;
-        font-size: 20px;
-        opacity: 0;
-        animation: textIn 1.3s ease-in-out 0s 1 forwards;
-        animation-delay: calc(var(--item-index) * (1s / var(--item-total-count)))
-      }
-  </style>
-  <script type="module" crossorigin src="/degu/examples/assets/index-DjFDOqkN.js"></script>
-  <link rel="stylesheet" crossorigin href="/degu/examples/assets/index-D04bHpmi.css">
+  <style>@keyframes textIn{0%{opacity:0}to{opacity:1}}.splitter{opacity:0}.splitter.text-split-set{opacity:1}.splitter span{opacity:0;animation:1.3s ease-in-out forwards textIn;animation-delay:calc(var(--item-index) * (1s / var(--item-total-count)));font-size:20px;position:relative}</style>
+  <script type="module" crossorigin src="/degu/examples/assets/scripts-CIlBV1cP.js"></script>
+  <link rel="stylesheet" crossorigin href="/degu/examples/assets/scripts-rOzkVpZR.css">
 </head>
 <body init-sample="textSplitSample">
     <div id="split1" class="splitter">New York City</div>

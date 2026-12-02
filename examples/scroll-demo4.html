@@ -4,40 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scroll demo 4</title>
-  <style>
-      .parent {
-          position: relative;
-          height: 300vh;
-      }
-      .child {
-          position: -webkit-sticky;
-          position: sticky;
-          top: 0px;
-          height: 100vh;
-          background-color: blue;
-      }
-      .container {
-          position: relative;
-          height: 100vw;
-          height: 100vh;
-          overflow: hidden;
-          perspective: 500px;
-      }
-      .flower {
-          position: absolute;
-          top: 0;
-          left: 0;
-          filter: blur(calc(var(--blur) * 1px));
-      }
-      .module {
-          height: 100vh;
-          background-color: #efefef;
-      }
+  <style>.parent{height:300vh;position:relative}.child{background-color:#00f;height:100vh;position:sticky;top:0}.container{perspective:500px;height:100vh;position:relative;overflow:hidden}.flower{filter:blur(calc(var(--blur) * 1px));position:absolute;top:0;left:0}.module{background-color:#efefef;height:100vh}</style>
 
-  </style>
-
-  <script type="module" crossorigin src="/degu/examples/assets/index-DjFDOqkN.js"></script>
-  <link rel="stylesheet" crossorigin href="/degu/examples/assets/index-D04bHpmi.css">
+  <script type="module" crossorigin src="/degu/examples/assets/scripts-CIlBV1cP.js"></script>
+  <link rel="stylesheet" crossorigin href="/degu/examples/assets/scripts-rOzkVpZR.css">
 </head>
 <body init-sample="scrollDemoSample4" style="padding: 0px">
   <div class="module">

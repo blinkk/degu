@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">36.69% </span>
+                <span class="strong">34.9% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>40/109</span>
+                <span class='fraction'>37/106</span>
             </div>
         
             
@@ -37,9 +37,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">23.07% </span>
+                <span class="strong">20% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>6/26</span>
+                <span class='fraction'>5/25</span>
             </div>
         
             
@@ -471,7 +471,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -541,9 +540,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -555,14 +551,17 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -578,6 +577,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1015,7 +1015,7 @@ export class DeguVideo extends LitElement {
     this.watcher.add({
       element: this,
       on: DeguVideo.Events.FORCE_LOAD,
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.runUpdate(true);</span>
       },
     });
@@ -1023,23 +1023,23 @@ export class DeguVideo extends LitElement {
     this.watcher.add({
       element: this,
       on: DeguVideo.Events.RUN_UPDATE,
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.runUpdate();</span>
       },
     });
 &nbsp;
     this.ev = elementVisibility.inview(
       this.video,
-      {rootMargin: window.innerHeight * this.loadScalar + 'px'},
-<span class="fstat-no" title="function not covered" >      () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.runUpdate.bind(this)</span>
+      {rootMargin: window.innerHeight * this.loadScalar + 'px'<span class="fstat-no" title="function not covered" >},</span>
+      () =&gt; <span class="cstat-no" title="statement not covered" >this.runUpdate.bind(this)</span>
     );
 &nbsp;
-    this.inviewEv = elementVisibility.inview(this.video, {}, <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+    this.inviewEv = elementVisibility.inview(this.video, {<span class="fstat-no" title="function not covered" >}, () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      this.runUpdate();</span>
     });
 &nbsp;
     // // If we are in range, try loading the video.
-    this.ev.readyPromise.then(<span class="fstat-no" title="function not covered" >() =&gt; {</span>
+    this.ev.readyPromise.<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      this.runUpdate();</span>
     });
 &nbsp;
@@ -1133,7 +1133,7 @@ export class DeguVideo extends LitElement {
    */
   private <span class="fstat-no" title="function not covered" >addVideoSources() {</span>
     let sources = <span class="cstat-no" title="statement not covered" >this.src.split(',');</span>
-<span class="cstat-no" title="statement not covered" >    sources = sources.map(<span class="fstat-no" title="function not covered" >(s</span>rc) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    sources = sources.<span class="fstat-no" title="function not covered" >map((s</span>rc) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return src.trim();</span>
     });
 &nbsp;
@@ -1156,7 +1156,7 @@ export class DeguVideo extends LitElement {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      this.addVideoSources();</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      dom.whenVideosLoaded([this.video]).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      dom.whenVideosLoaded([this.video]).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        this.hasLoaded = true;</span>
 <span class="cstat-no" title="statement not covered" >        this.updateCanvasSize();</span>
 <span class="cstat-no" title="statement not covered" >        dom.event(this, DeguVideo.Events.LOAD_LOADED, {});</span>
@@ -1198,7 +1198,7 @@ export class DeguVideo extends LitElement {
 <span class="cstat-no" title="statement not covered" >    if (!dom.testVideoIsPlaying(this.video)) {</span>
       const playPromise = <span class="cstat-no" title="statement not covered" >this.video.play();</span>
 <span class="cstat-no" title="statement not covered" >      if (playPromise !== undefined) {</span>
-<span class="cstat-no" title="statement not covered" >        playPromise.then(<span class="fstat-no" title="function not covered" >() =&gt; {</span>}).catch(<span class="fstat-no" title="function not covered" >() =&gt; {</span>});</span>
+<span class="cstat-no" title="statement not covered" >        playPromise.<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>}).<span class="fstat-no" title="function not covered" >catch(() =&gt; {</span>});</span>
       }
     }
   }
@@ -1255,7 +1255,7 @@ export class DeguVideo extends LitElement {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

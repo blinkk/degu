@@ -414,8 +414,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -668,8 +668,8 @@ export class AtTabIndex {
   /**
    * A cache of all html elements with `at-tab-index` on them.
    */
-<span class="cstat-no" title="statement not covered" >  private atTabIndexElements: Set&lt;AtTabIndexElement&gt; =</span>
-    new Set&lt;AtTabIndexElement&gt;();
+  private atTabIndexElements: Set&lt;AtTabIndexElement&gt; =
+<span class="cstat-no" title="statement not covered" >    new Set&lt;AtTabIndexElement&gt;();</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: AtTabIndexConfig) {
 <span class="cstat-no" title="statement not covered" >    this.config = config;</span>
@@ -692,7 +692,7 @@ export class AtTabIndex {
    * within the current root element.
    */
 <span class="fstat-no" title="function not covered" >  scanElements() {</span>
-<span class="cstat-no" title="statement not covered" >    this.config.conditions.forEach(<span class="fstat-no" title="function not covered" >(c</span>ondition) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.conditions.<span class="fstat-no" title="function not covered" >forEach((c</span>ondition) =&gt; {</span>
       const conditionName = <span class="cstat-no" title="statement not covered" >condition[0];</span>
 &nbsp;
       const elements = <span class="cstat-no" title="statement not covered" >Array.from(</span>
@@ -704,7 +704,7 @@ export class AtTabIndex {
 <span class="cstat-no" title="statement not covered" >        elements.push(this.rootElement);</span>
       }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.atTabIndexElements.add(</span>
           new AtTabIndexElement(element as HTMLElement)
         );
@@ -722,7 +722,7 @@ export class AtTabIndex {
     // remove first and then apply true conditions.
     const trueCases = <span class="cstat-no" title="statement not covered" >[];</span>
     const falseCases = <span class="cstat-no" title="statement not covered" >[];</span>
-<span class="cstat-no" title="statement not covered" >    this.config.conditions.forEach(<span class="fstat-no" title="function not covered" >(c</span>ondition) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.config.conditions.<span class="fstat-no" title="function not covered" >forEach((c</span>ondition) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (condition[1]()) {</span>
 <span class="cstat-no" title="statement not covered" >        trueCases.push(condition);</span>
       } else {
@@ -730,9 +730,9 @@ export class AtTabIndex {
       }
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    falseCases.forEach(<span class="fstat-no" title="function not covered" >(f</span>alseCase) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    falseCases.<span class="fstat-no" title="function not covered" >forEach((f</span>alseCase) =&gt; {</span>
       const falseCaseName = <span class="cstat-no" title="statement not covered" >falseCase[0];</span>
-<span class="cstat-no" title="statement not covered" >      this.atTabIndexElements.forEach(<span class="fstat-no" title="function not covered" >(a</span>tTabIndexElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.atTabIndexElements.<span class="fstat-no" title="function not covered" >forEach((a</span>tTabIndexElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        atTabIndexElement.removeTabIndexForCondition(</span>
           falseCaseName,
           this.config.updateChildren
@@ -740,9 +740,9 @@ export class AtTabIndex {
       });
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    trueCases.forEach(<span class="fstat-no" title="function not covered" >(t</span>rueCase) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    trueCases.<span class="fstat-no" title="function not covered" >forEach((t</span>rueCase) =&gt; {</span>
       const trueCaseName = <span class="cstat-no" title="statement not covered" >trueCase[0];</span>
-<span class="cstat-no" title="statement not covered" >      this.atTabIndexElements.forEach(<span class="fstat-no" title="function not covered" >(a</span>tTabIndexElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.atTabIndexElements.<span class="fstat-no" title="function not covered" >forEach((a</span>tTabIndexElement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        atTabIndexElement.addTabIndexForCondition(</span>
           trueCaseName,
           this.config.updateChildren
@@ -770,13 +770,13 @@ class AtTabIndexElement {
    *   mobile: [3],
    * }
    */
-<span class="cstat-no" title="statement not covered" >  private conditionToTabIndex: Record&lt;string, string[]&gt; = {};</span>
+  private conditionToTabIndex: Record&lt;string, string[]&gt; = <span class="cstat-no" title="statement not covered" >{};</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(e</span>lement: HTMLElement) {
 <span class="cstat-no" title="statement not covered" >    this.element = element;</span>
     const tabDeclarations = <span class="cstat-no" title="statement not covered" >element.getAttribute('at-tab-index').split(' ');</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    tabDeclarations.forEach(<span class="fstat-no" title="function not covered" >(d</span>eclaration: string) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    tabDeclarations.<span class="fstat-no" title="function not covered" >forEach((d</span>eclaration: string) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (declaration.includes('@')) {</span>
         const parts = <span class="cstat-no" title="statement not covered" >declaration.split('@');</span>
         const conditionName = <span class="cstat-no" title="statement not covered" >parts[1];</span>
@@ -797,7 +797,7 @@ class AtTabIndexElement {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (updateChildren) {</span>
       const elements = <span class="cstat-no" title="statement not covered" >dom.getFocusableElements(this.element);</span>
-<span class="cstat-no" title="statement not covered" >      elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (!element.hasAttribute('at-tab-index-ignore')) {</span>
 <span class="cstat-no" title="statement not covered" >          element.removeAttribute('tabindex');</span>
         }
@@ -808,14 +808,14 @@ class AtTabIndexElement {
 <span class="fstat-no" title="function not covered" >  addTabIndexForCondition(c</span>onditionName: string, updateChildren = <span class="branch-0 cbranch-no" title="branch not covered" >false) {</span>
     const conditions = <span class="cstat-no" title="statement not covered" >this.conditionToTabIndex[conditionName];</span>
 <span class="cstat-no" title="statement not covered" >    if (conditions) {</span>
-<span class="cstat-no" title="statement not covered" >      conditions.forEach(<span class="fstat-no" title="function not covered" >(c</span>ondition) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      conditions.<span class="fstat-no" title="function not covered" >forEach((c</span>ondition) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (!this.element.hasAttribute('at-tab-index-ignore')) {</span>
 <span class="cstat-no" title="statement not covered" >          this.element.setAttribute('tabindex', condition);</span>
         }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        if (updateChildren) {</span>
           const elements = <span class="cstat-no" title="statement not covered" >dom.getFocusableElements(this.element);</span>
-<span class="cstat-no" title="statement not covered" >          elements.forEach(<span class="fstat-no" title="function not covered" >(e</span>lement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >          elements.<span class="fstat-no" title="function not covered" >forEach((e</span>lement) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >            if (!element.hasAttribute('at-tab-index-ignore')) {</span>
 <span class="cstat-no" title="statement not covered" >              element.setAttribute('tabindex', condition);</span>
             }
@@ -832,7 +832,7 @@ class AtTabIndexElement {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -2039,10 +2039,10 @@ export class Raf {
    * @param callback
    */
 <span class="fstat-no" title="function not covered" >  preRead&lt;T = void&gt;(c</span>allback: () =&gt; T): Promise&lt;T&gt; {
-<span class="cstat-no" title="statement not covered" >    return new Promise&lt;T&gt;(<span class="fstat-no" title="function not covered" >(r</span>esolve, reject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise&lt;T&gt;((r</span>esolve, reject) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      window.DEGU_RAF_REGISTRY &amp;&amp;</span>
         window.DEGU_RAF_REGISTRY.addOneTimePreRead({
-          callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >          callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >            try {</span>
 <span class="cstat-no" title="statement not covered" >              resolve(callback());</span>
             } catch (err) {
@@ -2076,7 +2076,7 @@ export class Raf {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  waitRead(): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return this.read(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >u</span>ndefined)</span>;</span>
+<span class="cstat-no" title="statement not covered" >    return this.<span class="fstat-no" title="function not covered" >read(() =&gt; <span class="cstat-no" title="statement not covered" >u</span>ndefined)</span>;</span>
   }
 &nbsp;
   /**
@@ -2101,7 +2101,7 @@ export class Raf {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  waitWrite(): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return this.write(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >u</span>ndefined)</span>;</span>
+<span class="cstat-no" title="statement not covered" >    return this.<span class="fstat-no" title="function not covered" >write(() =&gt; <span class="cstat-no" title="statement not covered" >u</span>ndefined)</span>;</span>
   }
 &nbsp;
   /**
@@ -2110,10 +2110,10 @@ export class Raf {
    * @param callback
    */
 <span class="fstat-no" title="function not covered" >  postWrite&lt;T = void&gt;(c</span>allback: () =&gt; T): Promise&lt;T&gt; {
-<span class="cstat-no" title="statement not covered" >    return new Promise&lt;T&gt;(<span class="fstat-no" title="function not covered" >(r</span>esolve, reject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise&lt;T&gt;((r</span>esolve, reject) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      window.DEGU_RAF_REGISTRY &amp;&amp;</span>
         window.DEGU_RAF_REGISTRY.addOneTimePostWrite({
-          callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >          callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >            try {</span>
 <span class="cstat-no" title="statement not covered" >              resolve(callback());</span>
             } catch (err) {
@@ -2130,7 +2130,7 @@ export class Raf {
    * @param {Function}
    */
 <span class="fstat-no" title="function not covered" >  unwatch(c</span>allbackToRemove: Function) {
-<span class="cstat-no" title="statement not covered" >    this.callbacks = this.callbacks.filter(<span class="fstat-no" title="function not covered" >(c</span>allback) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.callbacks = this.callbacks.<span class="fstat-no" title="function not covered" >filter((c</span>allback) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return callback === callbackToRemove;</span>
     });
   }
@@ -2192,7 +2192,7 @@ export class Raf {
     );
 &nbsp;
     // Set the run when condition.
-<span class="cstat-no" title="statement not covered" >    this.runWhen(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >runWhen(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      return this.ev &amp;&amp; this.ev.state().inview;</span>
     });
 &nbsp;
@@ -2281,7 +2281,7 @@ export class Raf {
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
 &nbsp;
-    this.raf_ = window.requestAnimationFrame(<span class="fstat-no" title="function not covered" >(f</span>rame: number) =&gt; {
+    this.raf_ = window.<span class="fstat-no" title="function not covered" >requestAnimationFrame((f</span>rame: number) =&gt; {
 <span class="cstat-no" title="statement not covered" >      this.frame = frame;</span>
 <span class="cstat-no" title="statement not covered" >      this.isRunningRaf = false;</span>
 <span class="cstat-no" title="statement not covered" >      this.animationLoop_();</span>
@@ -2298,9 +2298,9 @@ export class Raf {
 <span class="cstat-no" title="statement not covered" >      this.currentFps = 1000 / elapsed;</span>
 <span class="cstat-no" title="statement not covered" >      if (elapsed &gt; fps) {</span>
 <span class="cstat-no" title="statement not covered" >        this.callbacks &amp;&amp;</span>
-          this.callbacks.forEach(<span class="fstat-no" title="function not covered" >(c</span>allback) =&gt; {
-            const callCallback = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >              callback(this.frame, this.lastUpdateTime, elapsed, <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+          this.callbacks.<span class="fstat-no" title="function not covered" >forEach((c</span>allback) =&gt; {
+            const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >callCallback = () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >              callback(this.frame, this.lastUpdateTime, <span class="fstat-no" title="function not covered" >elapsed, () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >                this.stop();</span>
               });
             };
@@ -2512,7 +2512,7 @@ class RafRegistry {
    * ```
    */
   public <span class="fstat-no" title="function not covered" >getActiveRafCount(): number {</span>
-<span class="cstat-no" title="statement not covered" >    return this.rafs.filter(<span class="fstat-no" title="function not covered" >(r</span>) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return this.rafs.<span class="fstat-no" title="function not covered" >filter((r</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      return r.isPlaying;</span>
     }).length;
   }
@@ -2551,7 +2551,7 @@ class RafRegistry {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

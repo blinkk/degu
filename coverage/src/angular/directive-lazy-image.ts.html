@@ -1225,8 +1225,8 @@ export class LazyImage implements INgDisposable {
   // Whether this directive has finished setting the background image.
   private imageSet: boolean;
   private setAsBackgroundImage: boolean;
-<span class="cstat-no" title="statement not covered" >  private watcher: DomWatcher | null = null;</span>
-<span class="cstat-no" title="statement not covered" >  private ev: ElementVisibilityObject | null = null;</span>
+  private watcher: DomWatcher | null = <span class="cstat-no" title="statement not covered" >null;</span>
+  private ev: ElementVisibilityObject | null = <span class="cstat-no" title="statement not covered" >null;</span>
   private readWrite: Raf;
 &nbsp;
   // The amount of rootMargin offset to apply to lazyimage.
@@ -1238,7 +1238,7 @@ export class LazyImage implements INgDisposable {
   private forwardLoadScalar: number;
 &nbsp;
   // Whether the current browser environment supports webp.
-<span class="cstat-no" title="statement not covered" >  private isWebpSupported = false;</span>
+  private isWebpSupported = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   // Whether we should try to append 'rw' to the url to serve webp.
   private useGoogleImageTryWebp: boolean;
@@ -1246,11 +1246,11 @@ export class LazyImage implements INgDisposable {
   private useGoogleImageAutosize: boolean;
 &nbsp;
   // Whether to swap the images for webp (when in non google image mode).
-<span class="cstat-no" title="statement not covered" >  private shouldSwapForWebp = false;</span>
+  private shouldSwapForWebp = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   private parentLoadedSelector: string;
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  private googleImageMultiplier = 1;</span>
+  private googleImageMultiplier = <span class="cstat-no" title="statement not covered" >1;</span>
 &nbsp;
   // Allows you to specificy a different element as the lazy image trigger.
   // The image will load when this element is inview.  The trigger selector
@@ -1260,9 +1260,9 @@ export class LazyImage implements INgDisposable {
   // The root element that triggers lazy load when it's inview.  This is usually
   // the element that has the lazy-image attribute but can be modified if
   // triggerElementSelector is specified.
-<span class="cstat-no" title="statement not covered" >  private triggerElement: HTMLElement | null = null;</span>
+  private triggerElement: HTMLElement | null = <span class="cstat-no" title="statement not covered" >null;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  private waitForBgLoad = false;</span>
+  private waitForBgLoad = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(</span>
     $scope: ng.IScope,
@@ -1291,7 +1291,7 @@ export class LazyImage implements INgDisposable {
 <span class="cstat-no" title="statement not covered" >    this.imageSet = false;</span>
 &nbsp;
     // Cache this value since is.supportingWebp can be computationally expensive.
-<span class="cstat-no" title="statement not covered" >    is.supportingWebpAsync().then(<span class="fstat-no" title="function not covered" >(s</span>upporting) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    is.supportingWebpAsync().<span class="fstat-no" title="function not covered" >then((s</span>upporting) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      this.isWebpSupported = supporting;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      this.watcher = new DomWatcher();</span>
@@ -1319,8 +1319,8 @@ export class LazyImage implements INgDisposable {
         this.triggerElement,
         {
           rootMargin: window.innerHeight * this.forwardLoadScalar + 'px',
-        },
-<span class="fstat-no" title="function not covered" >        () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        },</span>
+        () =&gt; {
 <span class="cstat-no" title="statement not covered" >          this.paint();</span>
         }
       );
@@ -1328,13 +1328,13 @@ export class LazyImage implements INgDisposable {
 <span class="cstat-no" title="statement not covered" >      this.watcher.add({</span>
         element: this.el,
         on: 'force-lazy-load',
-        callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          this.startLoad();</span>
         },
       });
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    $scope.$on('$destroy', <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    $scope.$on(<span class="fstat-no" title="function not covered" >'$destroy', () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.dispose();</span>
     });
   }
@@ -1351,7 +1351,7 @@ export class LazyImage implements INgDisposable {
    * Attemps to set the image if possible.
    */
 <span class="fstat-no" title="function not covered" >  paint() {</span>
-<span class="cstat-no" title="statement not covered" >    this.readWrite.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.readWrite.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (</span>
         this.isPaintedOnScreen() &amp;&amp;
         !this.imageSet &amp;&amp;
@@ -1386,7 +1386,7 @@ export class LazyImage implements INgDisposable {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      this.url = newUrl;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        if (this.setAsBackgroundImage) {</span>
 <span class="cstat-no" title="statement not covered" >          this.el.style.backgroundImage = `url(${this.url})`;</span>
         } else {
@@ -1405,7 +1405,7 @@ export class LazyImage implements INgDisposable {
     }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.ev &amp;&amp; this.ev.dispose();</span>
-<span class="cstat-no" title="statement not covered" >    this.loadImage().then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.loadImage().<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      dom.event(this.el, 'lazy-image-loaded', {</span>
         element: this.el,
       });
@@ -1417,7 +1417,7 @@ export class LazyImage implements INgDisposable {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  loadImage(): Promise&lt;void&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (this.useGoogleImageTryWebp) {</span>
 <span class="cstat-no" title="statement not covered" >        this.url = this.appendGoogleImageWebpParamToUrl(this.url);</span>
       }
@@ -1435,11 +1435,11 @@ export class LazyImage implements INgDisposable {
 &nbsp;
       // If this is to be a background image.
 <span class="cstat-no" title="statement not covered" >      if (this.setAsBackgroundImage) {</span>
-<span class="cstat-no" title="statement not covered" >        this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          if (this.waitForBgLoad) {</span>
             const imageLoader = <span class="cstat-no" title="statement not covered" >new Image();</span>
-            const onLoad = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >              this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+            const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >onLoad = () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >              this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >                this.el.style.backgroundImage = `url(${this.url})`;</span>
 <span class="cstat-no" title="statement not covered" >                this.el.classList.add('loaded');</span>
                 const closestImageContainer =
@@ -1461,7 +1461,7 @@ export class LazyImage implements INgDisposable {
               once: true,
             });
 &nbsp;
-            const onError = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+            const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >onError = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >              resolve();</span>
             };
 <span class="cstat-no" title="statement not covered" >            imageLoader.addEventListener('error', onError, {</span>
@@ -1490,8 +1490,8 @@ export class LazyImage implements INgDisposable {
 &nbsp;
       // If this is a new image to be replaced.
       const imageLoader = <span class="cstat-no" title="statement not covered" >new Image();</span>
-      const onLoad = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >        this.readWrite.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+      const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >onLoad = () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        this.readWrite.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
           // Add loaded class.
 <span class="cstat-no" title="statement not covered" >          imageLoader.classList.add('loaded');</span>
           const closestImageContainer = <span class="cstat-no" title="statement not covered" >this.el.closest('.image-container');</span>
@@ -1519,7 +1519,7 @@ export class LazyImage implements INgDisposable {
         once: true,
       });
 &nbsp;
-      const onError = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+      const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >onError = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve();</span>
       };
 <span class="cstat-no" title="statement not covered" >      imageLoader.addEventListener('error', onError, {</span>
@@ -1530,7 +1530,7 @@ export class LazyImage implements INgDisposable {
         .call(element.attributes)
         .concat();
       // Transfer all attributes on the div to the new image.
-<span class="cstat-no" title="statement not covered" >      attributes.forEach(<span class="fstat-no" title="function not covered" >(a</span>ttr) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      attributes.<span class="fstat-no" title="function not covered" >forEach((a</span>ttr) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        imageLoader.setAttribute(attr.name, attr.value);</span>
       });
 &nbsp;
@@ -1599,7 +1599,7 @@ export class LazyImage implements INgDisposable {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (url.match(/=w\d+/)) {</span>
 <span class="cstat-no" title="statement not covered" >      url = url.replace(/=w\d+/, '=w' + width);</span>
-<span class="cstat-no" title="statement not covered" >    } else if (url.match(/-w\d+/)) {</span>
+    } else <span class="cstat-no" title="statement not covered" >if (url.match(/-w\d+/)) {</span>
 <span class="cstat-no" title="statement not covered" >      url = url.replace(/-w\d+/, '-w' + width);</span>
     } else {
 <span class="cstat-no" title="statement not covered" >      url += '-w' + width;</span>
@@ -1780,7 +1780,7 @@ export const lazyImageDirective = <span class="cstat-no" title="statement not co
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

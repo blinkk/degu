@@ -1297,14 +1297,14 @@ export class LottieButton {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private lottieInstance: any;
   private mouseState: LottieButtonMouseState;
-<span class="cstat-no" title="statement not covered" >  private currentFrame = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private stopFrame = 0;</span>
+  private currentFrame = <span class="cstat-no" title="statement not covered" >0;</span>
+  private stopFrame = <span class="cstat-no" title="statement not covered" >0;</span>
   private ev?: ElementVisibilityObject;
-<span class="cstat-no" title="statement not covered" >  private isInview = false;</span>
-<span class="cstat-no" title="statement not covered" >  private loadImmediately = false;</span>
+  private isInview = <span class="cstat-no" title="statement not covered" >false;</span>
+  private loadImmediately = <span class="cstat-no" title="statement not covered" >false;</span>
   private raf: Raf;
-<span class="cstat-no" title="statement not covered" >  private isPlaying = false;</span>
-<span class="cstat-no" title="statement not covered" >  private hasStartedLoading = false;</span>
+  private isPlaying = <span class="cstat-no" title="statement not covered" >false;</span>
+  private hasStartedLoading = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
   private playQueue: Array&lt;LottieButtonPlayQueueItem&gt;;
   /**
@@ -1312,8 +1312,8 @@ export class LottieButton {
    * is resolved before the current one is played.  This allows you to create a seamless
    * transition but with mouseenter states, it can cause delays.
    */
-<span class="cstat-no" title="statement not covered" >  private usePlayQueue = false;</span>
-<span class="cstat-no" title="statement not covered" >  private currentState = '';</span>
+  private usePlayQueue = <span class="cstat-no" title="statement not covered" >false;</span>
+  private currentState = <span class="cstat-no" title="statement not covered" >'';</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: LottieButtonConfig) {
 <span class="cstat-no" title="statement not covered" >    this.config = config;</span>
@@ -1334,7 +1334,7 @@ export class LottieButton {
 <span class="cstat-no" title="statement not covered" >      this.hasStartedLoading = true;</span>
 <span class="cstat-no" title="statement not covered" >      this.createLottie();</span>
     } else {
-<span class="cstat-no" title="statement not covered" >      dom.runAfterWindowLoad(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      dom.<span class="fstat-no" title="function not covered" >runAfterWindowLoad(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        this.hasStartedLoading = true;</span>
 <span class="cstat-no" title="statement not covered" >        this.createLottie();</span>
       });
@@ -1399,12 +1399,12 @@ export class LottieButton {
 <span class="cstat-no" title="statement not covered" >    this.watcher.add({</span>
       element: this.lottieInstance as HTMLElement,
       on: 'DOMLoaded',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (!this.config.noListeners) {</span>
 <span class="cstat-no" title="statement not covered" >          this.ev = elementVisibility.inview(</span>
             this.config.rootElement,
-            {},
-<span class="fstat-no" title="function not covered" >            (e</span>lement: HTMLElement, changes: IntersectionObserverEntry) =&gt; {
+            {<span class="fstat-no" title="function not covered" >},</span>
+            (element: HTMLElement, changes: IntersectionObserverEntry) =&gt; {
 <span class="cstat-no" title="statement not covered" >              if (changes.isIntersecting) {</span>
 <span class="cstat-no" title="statement not covered" >                this.inview();</span>
               } else {
@@ -1419,7 +1419,7 @@ export class LottieButton {
 <span class="cstat-no" title="statement not covered" >    this.watcher.add({</span>
       element: this.lottieInstance as HTMLElement,
       on: 'enterFrame',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.currentFrame = this.lottieInstance.currentFrame;</span>
 <span class="cstat-no" title="statement not covered" >        if (this.currentFrame &gt;= this.stopFrame) {</span>
 <span class="cstat-no" title="statement not covered" >          this.isPlaying = false;</span>
@@ -1461,7 +1461,7 @@ export class LottieButton {
         // If there is something in the queue, wait.
 <span class="cstat-no" title="statement not covered" >        this.playQueue.push({</span>
           state: state,
-          callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >          callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >            this.play(state, start, end);</span>
           },
         });
@@ -1564,7 +1564,7 @@ export class LottieButton {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >updateCssClass() {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.config.rootElement.classList.remove(LottieButtonCssClasses.CLICK);</span>
 <span class="cstat-no" title="statement not covered" >      this.config.rootElement.classList.remove(LottieButtonCssClasses.HOVER);</span>
 &nbsp;
@@ -1609,7 +1609,7 @@ export class LottieButton {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -805,12 +805,12 @@ export const ScrollSmoothRenderEvents = <span class="cstat-no" title="statement 
  */
 export class ScrollSmoothRender {
   private raf: Raf;
-<span class="cstat-no" title="statement not covered" >  private currentY = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private targetY = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private isWheeling = false;</span>
+  private currentY = <span class="cstat-no" title="statement not covered" >0;</span>
+  private targetY = <span class="cstat-no" title="statement not covered" >0;</span>
+  private isWheeling = <span class="cstat-no" title="statement not covered" >false;</span>
   private config: ScrollSmoothRenderConfig;
   private domWatcher: DomWatcher;
-<span class="cstat-no" title="statement not covered" >  private disabled = false;</span>
+  private disabled = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: ScrollSmoothRenderConfig) {
 <span class="cstat-no" title="statement not covered" >    this.raf = new Raf(this.onRaf.bind(this));</span>
@@ -821,7 +821,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >    if (window &amp;&amp; window.location.hash) {</span>
 <span class="cstat-no" title="statement not covered" >      this.checkPageHash();</span>
     } else {
-<span class="cstat-no" title="statement not covered" >      this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        this.currentY = this.getScrollTop();</span>
       });
     }
@@ -829,7 +829,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: document.documentElement,
       on: ScrollSmoothRenderEvents.DISABLE,
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.disable();</span>
       },
       eventOptions: {
@@ -840,7 +840,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: document.documentElement,
       on: ScrollSmoothRenderEvents.ENABLE,
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.enable();</span>
       },
       eventOptions: {
@@ -879,7 +879,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >    this.domWatcher.add({</span>
       element: window,
       on: 'mousedown',
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.stopWheelJack();</span>
       },
       eventOptions: {
@@ -893,7 +893,7 @@ export class ScrollSmoothRender {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onRaf() {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.postWrite(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >postWrite(() =&gt; {</span></span>
       // Note: Keep this on low precision and don't cull.
       // On trackpads, mosuewheel events are called frequently and
       // it ends up feeling smoother when we allow subpixels here.
@@ -957,7 +957,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.targetY = this.getScrollTop();</span>
     });
   }
@@ -985,7 +985,7 @@ export class ScrollSmoothRender {
 <span class="cstat-no" title="statement not covered" >    this.raf.start();</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.isWheeling = true;</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.currentY = this.getScrollTop();</span>
 <span class="cstat-no" title="statement not covered" >      this.targetY = this.currentY + delta * sensitivity;</span>
     });
@@ -1017,7 +1017,7 @@ export class ScrollSmoothRender {
   public <span class="fstat-no" title="function not covered" >overrideScrollPosition(c</span>allback: Function) {
 <span class="cstat-no" title="statement not covered" >    this.stopWheelJack();</span>
 <span class="cstat-no" title="statement not covered" >    callback();</span>
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.currentY = this.getScrollTop();</span>
 <span class="cstat-no" title="statement not covered" >      this.targetY = this.currentY;</span>
     });
@@ -1030,7 +1030,7 @@ export class ScrollSmoothRender {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

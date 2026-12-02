@@ -846,9 +846,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">32x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">30x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-yes">153x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1272,7 +1272,7 @@ export class DomWatcher {
     // as ['click', 'mousemove'] or is a single event.
     <span class="missing-if-branch" title="if path not taken" >I</span>if (Array.isArray(config.on)) {
       const events = <span class="cstat-no" title="statement not covered" >config.on as string[];</span>
-<span class="cstat-no" title="statement not covered" >      events.forEach(<span class="fstat-no" title="function not covered" >(e</span>ventName: string) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      events.<span class="fstat-no" title="function not covered" >forEach((e</span>ventName: string) =&gt; {</span>
         const clone = <span class="cstat-no" title="statement not covered" >Object.assign({}, config);</span>
 <span class="cstat-no" title="statement not covered" >        clone.on = eventName;</span>
 <span class="cstat-no" title="statement not covered" >        this.addSingleEvent(clone);</span>
@@ -1309,21 +1309,21 @@ export class DomWatcher {
         (&lt;ResizeObserverListener&gt;listener)(entries);
       });
       resizeObserver.observe(config.element as HTMLElement);
-      config.remover = <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+      config.<span class="fstat-no" title="function not covered" >remover = () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        resizeObserver.unobserve(config.element as HTMLElement);</span>
       };
-    <span class="missing-if-branch" title="if path not taken" >I</span>} else if (config.on === 'mutation') {
-      const mutationObserver = <span class="cstat-no" title="statement not covered" >new MutationObserver(<span class="fstat-no" title="function not covered" >(m</span>utationsList) =&gt; {</span>
+    } else <span class="missing-if-branch" title="if path not taken" >I</span>if (config.on === 'mutation') {
+      const mutationObserver = <span class="cstat-no" title="statement not covered" >new <span class="fstat-no" title="function not covered" >MutationObserver((m</span>utationsList) =&gt; {</span>
         (&lt;MutationObserverListener&gt;<span class="cstat-no" title="statement not covered" >listener)(mutationsList);</span>
       });
 <span class="cstat-no" title="statement not covered" >      mutationObserver.observe(</span>
         config.element as HTMLElement,
         &lt;MutationObserverInit | undefined&gt;config.eventOptions
       );
-<span class="cstat-no" title="statement not covered" >      config.remover = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      config.<span class="fstat-no" title="function not covered" >remover = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        mutationObserver.disconnect();</span>
       };
-    <span class="missing-if-branch" title="if path not taken" >I</span>} else if (
+    } else <span class="missing-if-branch" title="if path not taken" >I</span>if (
       typeof MediaQueryList !== 'undefined' &amp;&amp;
 <span class="branch-1 cbranch-no" title="branch not covered" >      config.element instanceof MediaQueryList</span>
     ) {
@@ -1335,7 +1335,7 @@ export class DomWatcher {
       );
 &nbsp;
       // Generate the remover.
-<span class="cstat-no" title="statement not covered" >      config.remover = <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      config.<span class="fstat-no" title="function not covered" >remover = () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        config.element.removeEventListener(</span>
           config.on as keyof MediaQueryListEventMap,
           &lt;MediaQueryListListener&gt;listener,
@@ -1368,8 +1368,8 @@ export class DomWatcher {
    * @param id The id of the watcher to remove.
    */
 <span class="fstat-no" title="function not covered" >  removeById(i</span>d: string) {
-<span class="cstat-no" title="statement not covered" >    this.watcherConfigs = this.watcherConfigs.filter(</span>
-<span class="fstat-no" title="function not covered" >      (c</span>onfig: DomWatcherConfig) =&gt; {
+<span class="cstat-no" title="statement not covered" >    this.watcherConfigs = this.watcherConfigs.<span class="fstat-no" title="function not covered" >filter(</span></span>
+      (config: DomWatcherConfig) =&gt; {
 <span class="cstat-no" title="statement not covered" >        if (config.id &amp;&amp; config.id === id) {</span>
           // Save as var to avoid typescript null error.
           const remover = <span class="cstat-no" title="statement not covered" >config.remover;</span>
@@ -1413,13 +1413,13 @@ export class DomWatcher {
    * @param id
    */
 <span class="fstat-no" title="function not covered" >  run(i</span>d: string) {
-    const configsToRun = <span class="cstat-no" title="statement not covered" >this.watcherConfigs.filter(</span>
-<span class="fstat-no" title="function not covered" >      (c</span>onfig: DomWatcherConfig) =&gt; {
+    const configsToRun = <span class="cstat-no" title="statement not covered" >this.watcherConfigs.<span class="fstat-no" title="function not covered" >filter(</span></span>
+      (config: DomWatcherConfig) =&gt; {
 <span class="cstat-no" title="statement not covered" >        return config.id &amp;&amp; config.id === id;</span>
       }
     );
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    configsToRun.forEach(<span class="fstat-no" title="function not covered" >(c</span>onfig) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    configsToRun.<span class="fstat-no" title="function not covered" >forEach((c</span>onfig) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      config.callback() &amp;&amp; config.callback();</span>
     });
   }
@@ -1438,7 +1438,7 @@ export class DomWatcher {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

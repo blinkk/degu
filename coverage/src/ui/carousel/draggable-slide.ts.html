@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">2.53% </span>
+                <span class="strong">0.51% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>5/197</span>
+                <span class='fraction'>1/193</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">2.66% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/75</span>
+                <span class='fraction'>0/73</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">1.81% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>1/55</span>
+                <span class='fraction'>0/54</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">2.11% </span>
+                <span class="strong">0.53% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>4/189</span>
+                <span class='fraction'>1/186</span>
             </div>
         
             
@@ -732,9 +732,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1466,7 +1466,7 @@ export class DraggableSlide implements Transition {
    * Was repeated enough to seem worth extracting.
    */
 <span class="fstat-no" title="function not covered" >  private static s</span>umWidth(slides: HTMLElement[]) {
-<span class="cstat-no" title="statement not covered" >    return mathf.sum(slides.map(<span class="fstat-no" title="function not covered" >(s</span>lide) =&gt; <span class="cstat-no" title="statement not covered" >slide.offsetWidth)</span>);</span>
+<span class="cstat-no" title="statement not covered" >    return mathf.sum(slides.<span class="fstat-no" title="function not covered" >map((s</span>lide) =&gt; <span class="cstat-no" title="statement not covered" >slide.offsetWidth)</span>);</span>
   }
   private readonly easingFunction: EasingFunction;
   private readonly domWatcher: DomWatcher;
@@ -1497,7 +1497,7 @@ export class DraggableSlide implements Transition {
     transitionTime = <span class="branch-0 cbranch-no" title="branch not covered" >500,</span>
     easingFunction = <span class="branch-0 cbranch-no" title="branch not covered" >DraggableSlide.DEFAULT_EASING,</span>
   }: DraggableSlideConfig = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
-<span class="cstat-no" title="statement not covered" >    this.raf = new Raf(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onRaf())</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.raf = new <span class="fstat-no" title="function not covered" >Raf(() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.onRaf())</span>;</span>
 <span class="cstat-no" title="statement not covered" >    this.domWatcher = new DomWatcher();</span>
 <span class="cstat-no" title="statement not covered" >    this.easingFunction = easingFunction;</span>
 <span class="cstat-no" title="statement not covered" >    this.transitionTime = transitionTime;</span>
@@ -1509,11 +1509,11 @@ export class DraggableSlide implements Transition {
     // Used so that slide can be adjusted for looping and dragging within the
     // same frame without introducing layout thrashing by updating the DOM
     // twice.
-<span class="cstat-no" title="statement not covered" >    this.xTranslate = DefaultMap.usingFunction(<span class="fstat-no" title="function not covered" >(e</span>l: HTMLElement) =&gt;</span>
+<span class="cstat-no" title="statement not covered" >    this.xTranslate = DefaultMap.<span class="fstat-no" title="function not covered" >usingFunction((e</span>l: HTMLElement) =&gt;</span>
 <span class="cstat-no" title="statement not covered" >      getTranslateX(el)</span>
     );
-<span class="cstat-no" title="statement not covered" >    this.lastXTranslate = DefaultMap.usingFunction(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >n</span>ull)</span>;</span>
-<span class="cstat-no" title="statement not covered" >    this.startInteractionCallback = <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.startInteractionOnMouseUpdate();</span></span>
+<span class="cstat-no" title="statement not covered" >    this.lastXTranslate = DefaultMap.<span class="fstat-no" title="function not covered" >usingFunction(() =&gt; <span class="cstat-no" title="statement not covered" >n</span>ull)</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.<span class="fstat-no" title="function not covered" >startInteractionCallback = () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.startInteractionOnMouseUpdate();</span></span>
   }
 &nbsp;
   /**
@@ -1525,7 +1525,7 @@ export class DraggableSlide implements Transition {
 <span class="cstat-no" title="statement not covered" >    this.initResizeHandler();</span>
 <span class="cstat-no" title="statement not covered" >    this.carousel = carousel;</span>
     // Transition to the given active slide
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.transition(carousel.getFirstSlide(), 0))</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.transition(carousel.getFirstSlide(), 0))</span>;</span>
 <span class="cstat-no" title="statement not covered" >    this.initDraggableSlides();</span>
 <span class="cstat-no" title="statement not covered" >    this.raf.start();</span>
   }
@@ -1538,7 +1538,7 @@ export class DraggableSlide implements Transition {
 <span class="cstat-no" title="statement not covered" >    if (this.carousel!.isDisabled()) {</span>
 <span class="cstat-no" title="statement not covered" >      return;</span>
     }
-<span class="cstat-no" title="statement not covered" >    this.raf.read(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >read(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (!this.isInteracting() &amp;&amp; this.transitionTarget) {</span>
 <span class="cstat-no" title="statement not covered" >        this.renderTransition();</span>
       } else {
@@ -1589,14 +1589,14 @@ export class DraggableSlide implements Transition {
 <span class="cstat-no" title="statement not covered" >    return arrayf.min(</span>
       this.carousel!.getSlides(),
       // Start with the one closest to the center
-<span class="fstat-no" title="function not covered" >      (e</span>l) =&gt; {
+      (<span class="fstat-no" title="function not covered" >el) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return Math.abs(</span>
           this.getDistanceBetween(&lt;HTMLElement&gt;el, this.carousel!.container)
         );
       },
       // If neither slide was last active default to the one that appears first
       // in the list of slides
-<span class="fstat-no" title="function not covered" >      (e</span>l) =&gt; <span class="cstat-no" title="statement not covered" >-1 * this.carousel!.getIndex(el)</span>
+      (<span class="fstat-no" title="function not covered" >el) =&gt; <span class="cstat-no" title="statement not covered" >-</span>1 * this.carousel!.getIndex(el)</span>
     );
   }
 &nbsp;
@@ -1631,11 +1631,11 @@ export class DraggableSlide implements Transition {
       element: window,
       on: 'resize',
       eventOptions: {passive: true},
-      callback: <span class="fstat-no" title="function not covered" >() =&gt; {</span>
+<span class="fstat-no" title="function not covered" >      callback: () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (this.resizeTimeout) {</span>
 <span class="cstat-no" title="statement not covered" >          window.clearTimeout(this.resizeTimeout);</span>
         }
-<span class="cstat-no" title="statement not covered" >        this.resizeTimeout = window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt;</span></span>
+<span class="cstat-no" title="statement not covered" >        this.resizeTimeout = window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt;</span></span>
 <span class="cstat-no" title="statement not covered" >          this.transition(this.carousel!.getActiveSlide(), 0)</span>
         );
       },
@@ -1663,7 +1663,7 @@ export class DraggableSlide implements Transition {
     const min = <span class="cstat-no" title="statement not covered" >halfContainer - totalSlideWidth + halfLastSlide;</span>
     const max = <span class="cstat-no" title="statement not covered" >halfContainer - halfFirstSlide;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    slides.forEach(<span class="fstat-no" title="function not covered" >(s</span>lide: HTMLElement) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    slides.<span class="fstat-no" title="function not covered" >forEach((s</span>lide: HTMLElement) =&gt; {</span>
       const currentX = <span class="cstat-no" title="statement not covered" >this.xTranslate.get(slide);</span>
 <span class="cstat-no" title="statement not covered" >      this.xTranslate.set(slide, mathf.clamp(min, max, currentX));</span>
     });
@@ -1672,8 +1672,8 @@ export class DraggableSlide implements Transition {
   private <span class="fstat-no" title="function not covered" >applyXTranslations() {</span>
 <span class="cstat-no" title="statement not covered" >    this.constrainXTranslations();</span>
     // Apply all X Translates in a single step
-<span class="cstat-no" title="statement not covered" >    this.raf.write(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
-<span class="cstat-no" title="statement not covered" >      this.xTranslate.forEach(<span class="fstat-no" title="function not covered" >(x</span>Translate, slide) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.raf.<span class="fstat-no" title="function not covered" >write(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      this.xTranslate.<span class="fstat-no" title="function not covered" >forEach((x</span>Translate, slide) =&gt; {</span>
         // Don't re-apply the same style twice, it will just clog up the
         // inspector and make debugging difficult.
 <span class="cstat-no" title="statement not covered" >        if (this.lastXTranslate.get(slide) !== xTranslate) {</span>
@@ -1688,7 +1688,7 @@ export class DraggableSlide implements Transition {
     const currentMouseX = <span class="cstat-no" title="statement not covered" >this.getMouseX();</span>
     const delta = <span class="cstat-no" title="statement not covered" >currentMouseX - this.interaction!.lastMouseX;</span>
 <span class="cstat-no" title="statement not covered" >    this.interaction!.lastMouseX = currentMouseX;</span>
-<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().forEach(<span class="fstat-no" title="function not covered" >(s</span>lide) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().<span class="fstat-no" title="function not covered" >forEach((s</span>lide) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      this.translate(slide, delta);</span>
     });
   }
@@ -1704,22 +1704,22 @@ export class DraggableSlide implements Transition {
    * Setup the Draggable instances that will correspond to the slide elements.
    */
   private <span class="fstat-no" title="function not covered" >initDraggableSlides(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().forEach(<span class="fstat-no" title="function not covered" >(s</span>lide) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >      ['touchstart', 'mousedown'].forEach(<span class="fstat-no" title="function not covered" >(e</span>vent: string) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().<span class="fstat-no" title="function not covered" >forEach((s</span>lide) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      ['touchstart', 'mousedown'].<span class="fstat-no" title="function not covered" >forEach((e</span>vent: string) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        this.domWatcher.add({</span>
           element: slide,
           on: event,
           eventOptions: {passive: true},
-          callback: <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.startInteraction(),</span>
+<span class="fstat-no" title="function not covered" >          callback: () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.startInteraction(),</span>
         });
       });
-<span class="cstat-no" title="statement not covered" >      ['contextmenu', 'dragstart', 'touchend', 'mouseup'].forEach(</span>
-<span class="fstat-no" title="function not covered" >        (e</span>vent: string) =&gt; {
+<span class="cstat-no" title="statement not covered" >      ['contextmenu', 'dragstart', 'touchend', 'mouseup'].<span class="fstat-no" title="function not covered" >forEach(</span></span>
+        (event: string) =&gt; {
 <span class="cstat-no" title="statement not covered" >          this.domWatcher.add({</span>
             element: window,
             on: event,
             eventOptions: {passive: true},
-            callback: <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.endInteraction(),</span>
+<span class="fstat-no" title="function not covered" >            callback: () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.endInteraction(),</span>
           });
         }
       );
@@ -1756,7 +1756,7 @@ export class DraggableSlide implements Transition {
     const absDelta = <span class="cstat-no" title="statement not covered" >Math.abs(targetDistance) - Math.abs(currentDistance);</span>
     const currentDistanceSign = <span class="cstat-no" title="statement not covered" >Math.sign(currentDistance);</span>
     const xDelta = <span class="cstat-no" title="statement not covered" >absDelta * currentDistanceSign;</span>
-<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().forEach(<span class="fstat-no" title="function not covered" >(s</span>lide) =&gt;</span>
+<span class="cstat-no" title="statement not covered" >    this.carousel!.getSlides().<span class="fstat-no" title="function not covered" >forEach((s</span>lide) =&gt;</span>
 <span class="cstat-no" title="statement not covered" >      this.translate(slide, xDelta)</span>
     );
 <span class="cstat-no" title="statement not covered" >    this.loopSlides();</span>
@@ -1799,7 +1799,7 @@ export class DraggableSlide implements Transition {
 &nbsp;
     const targetIndex = <span class="cstat-no" title="statement not covered" >this.carousel!.getIndex(target);</span>
     const slides = <span class="cstat-no" title="statement not covered" >this.carousel!.getSlides();</span>
-    const slidesToAdjust = <span class="cstat-no" title="statement not covered" >new Set(slides.filter(<span class="fstat-no" title="function not covered" >(s</span>lide) =&gt; <span class="cstat-no" title="statement not covered" >slide !== target)</span>);</span>
+    const slidesToAdjust = <span class="cstat-no" title="statement not covered" >new Set(slides.<span class="fstat-no" title="function not covered" >filter((s</span>lide) =&gt; <span class="cstat-no" title="statement not covered" >slide !== target)</span>);</span>
 &nbsp;
     const leftEdge = <span class="cstat-no" title="statement not covered" >target.getBoundingClientRect().left;</span>
     const left = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1816,7 +1816,7 @@ export class DraggableSlide implements Transition {
     };
     const sides = <span class="cstat-no" title="statement not covered" >[left, right];</span>
 <span class="cstat-no" title="statement not covered" >    while (slidesToAdjust.size &gt; 0) {</span>
-      const side = <span class="cstat-no" title="statement not covered" >arrayf.max(sides, <span class="fstat-no" title="function not covered" >(s</span>) =&gt; <span class="cstat-no" title="statement not covered" >s.area)</span>;</span>
+      const side = <span class="cstat-no" title="statement not covered" >arrayf.max(<span class="fstat-no" title="function not covered" >sides, (s</span>) =&gt; <span class="cstat-no" title="statement not covered" >s.area)</span>;</span>
 <span class="cstat-no" title="statement not covered" >      side.index += side.direction;</span>
       const slideToAdjust = <span class="cstat-no" title="statement not covered" >slides[mathf.wrap(side.index, 0, slides.length)];</span>
 <span class="cstat-no" title="statement not covered" >      side.area -= slideToAdjust.offsetWidth;</span>
@@ -2003,7 +2003,7 @@ export class DraggableSlide implements Transition {
     const end = <span class="cstat-no" title="statement not covered" >this.carousel!.getIndex(endSlide) - direction;</span>
 <span class="cstat-no" title="statement not covered" >    if (start === end) {</span>
 <span class="cstat-no" title="statement not covered" >      return [];</span>
-<span class="cstat-no" title="statement not covered" >    } else if (this.carousel!.loop) {</span>
+    } else <span class="cstat-no" title="statement not covered" >if (this.carousel!.loop) {</span>
 <span class="cstat-no" title="statement not covered" >      return arrayf.loopSlice(</span>
         this.carousel!.getSlides(),
         end,
@@ -2026,7 +2026,7 @@ export class DraggableSlide implements Transition {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

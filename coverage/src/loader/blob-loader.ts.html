@@ -421,24 +421,24 @@ export class BlobLoader {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  load(): Promise&lt;Record&lt;string, Blob&gt;&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!this.imageSources) {</span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.blobs);</span>
       }
-      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.map(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.<span class="fstat-no" title="function not covered" >map((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return this.loadBlob(source);</span>
       });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      Promise.all(promises).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      Promise.all(promises).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.blobs);</span>
       });
     });
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  loadBlob(s</span>ource: string, retryCount = <span class="branch-0 cbranch-no" title="branch not covered" >0): Promise&lt;Blob | undefined&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      fetch(source)</span>
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           // If status was not okay retry.
 <span class="cstat-no" title="statement not covered" >          if (!response.ok) {</span>
 <span class="cstat-no" title="statement not covered" >            retryCount++;</span>
@@ -451,7 +451,7 @@ export class BlobLoader {
 <span class="cstat-no" title="statement not covered" >            return response.blob();</span>
           }
         })
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
 <span class="cstat-no" title="statement not covered" >          if (this.blobs &amp;&amp; response) {</span>
 <span class="cstat-no" title="statement not covered" >            this.blobs[source] = response;</span>
           }
@@ -464,12 +464,12 @@ export class BlobLoader {
    * Loads the requested images as Base64 images.
    */
 <span class="fstat-no" title="function not covered" >  loadBase64Images() {</span>
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve) =&gt; {</span>
-      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.map(<span class="fstat-no" title="function not covered" >(s</span>ource) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; {</span>
+      const promises = <span class="cstat-no" title="statement not covered" >this.imageSources.<span class="fstat-no" title="function not covered" >map((s</span>ource) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        return this.loadBlobAsBase64Image(source);</span>
       });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      Promise.all(promises).then(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      Promise.all(promises).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        resolve(this.images64);</span>
       });
     });
@@ -479,9 +479,9 @@ export class BlobLoader {
     source: string,
     retryCount = <span class="branch-0 cbranch-no" title="branch not covered" >0</span>
   ): Promise&lt;Blob | undefined | void&gt; {
-<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >(r</span>esolve, reject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve, reject) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      fetch(source)</span>
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
           // If status was not okay retry.
 <span class="cstat-no" title="statement not covered" >          if (!response.ok) {</span>
 <span class="cstat-no" title="statement not covered" >            retryCount++;</span>
@@ -493,9 +493,9 @@ export class BlobLoader {
 <span class="cstat-no" title="statement not covered" >            return response.blob();</span>
           }
         })
-        .then(<span class="fstat-no" title="function not covered" >(r</span>esponse) =&gt; {
+        .<span class="fstat-no" title="function not covered" >then((r</span>esponse) =&gt; {
 <span class="cstat-no" title="statement not covered" >          if (response) {</span>
-<span class="cstat-no" title="statement not covered" >            dom.makeBase64ImageFromBlob(response).then(<span class="fstat-no" title="function not covered" >(i</span>mage) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >            dom.makeBase64ImageFromBlob(response).<span class="fstat-no" title="function not covered" >then((i</span>mage) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >              this.images64[source] = image;</span>
 <span class="cstat-no" title="statement not covered" >              resolve(response);</span>
             });
@@ -517,7 +517,7 @@ export class BlobLoader {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

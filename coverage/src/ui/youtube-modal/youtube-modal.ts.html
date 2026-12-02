@@ -1308,7 +1308,7 @@ export class YouTubeModal {
   private activeVideoId?: string;
   private lastScrollY?: number;
   private lastFocusedEl?: HTMLElement;
-<span class="cstat-no" title="statement not covered" >  private isVisible = false;</span>
+  private isVisible = <span class="cstat-no" title="statement not covered" >false;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(c</span>onfig: YouTubeModalConfig) {
 <span class="cstat-no" title="statement not covered" >    this.config = Object.assign({}, defaultConfig, config);</span>
@@ -1324,7 +1324,7 @@ export class YouTubeModal {
     const closeEl = <span class="cstat-no" title="statement not covered" >this.createDom('button', `${this.config.namespace}__x`);</span>
 <span class="cstat-no" title="statement not covered" >    closeEl.setAttribute('aria-label', 'Close video player');</span>
 <span class="cstat-no" title="statement not covered" >    closeEl.setAttribute('tabindex', '0');</span>
-<span class="cstat-no" title="statement not covered" >    closeEl.addEventListener('click', <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    closeEl.addEventListener(<span class="fstat-no" title="function not covered" >'click', () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.setActive(false);</span>
     });
 <span class="cstat-no" title="statement not covered" >    this.closeEl = closeEl;</span>
@@ -1368,7 +1368,7 @@ export class YouTubeModal {
 &nbsp;
     // Ensure the YT API is loaded. This is safe to call multiple times.
 <span class="cstat-no" title="statement not covered" >    await this.config.scriptLoader!.load(YOUTUBE_IFRAME_API, {</span>
-      test: <span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >w</span>indow.YT &amp;&amp; window.YT.loaded === 1,</span>
+<span class="fstat-no" title="function not covered" >      test: () =&gt; <span class="cstat-no" title="statement not covered" >w</span>indow.YT &amp;&amp; window.YT.loaded === 1,</span>
     });
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (options.attribution) {</span>
@@ -1396,7 +1396,7 @@ export class YouTubeModal {
         videoId,
         playerVars,
         events: {
-          onReady: <span class="fstat-no" title="function not covered" >(e</span>: YT.PlayerEvent) =&gt; {
+<span class="fstat-no" title="function not covered" >          onReady: (e</span>: YT.PlayerEvent) =&gt; {
 <span class="cstat-no" title="statement not covered" >            e.target.playVideo();</span>
           },
         },
@@ -1445,7 +1445,7 @@ export class YouTubeModal {
 <span class="cstat-no" title="statement not covered" >    if (active) {</span>
 <span class="cstat-no" title="statement not covered" >      this.lastScrollY = window.pageYOffset;</span>
 <span class="cstat-no" title="statement not covered" >      this.lastFocusedEl = document.activeElement as HTMLElement;</span>
-<span class="cstat-no" title="statement not covered" >      window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
         // Focus on the "close" button so that the keyboard focus changes to
         // the modal element.
 <span class="cstat-no" title="statement not covered" >        this.closeEl.focus();</span>
@@ -1454,7 +1454,7 @@ export class YouTubeModal {
         }
       }, this.config.transitionDuration! + 100);
     } else {
-<span class="cstat-no" title="statement not covered" >      window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >        if (this.lastFocusedEl) {</span>
 <span class="cstat-no" title="statement not covered" >          this.lastFocusedEl.focus();</span>
 <span class="cstat-no" title="statement not covered" >          this.lastFocusedEl = undefined;</span>
@@ -1502,7 +1502,7 @@ export class YouTubeModal {
     const el = <span class="cstat-no" title="statement not covered" >document.createElement(tag);</span>
 <span class="cstat-no" title="statement not covered" >    el.className = className;</span>
 <span class="cstat-no" title="statement not covered" >    if (children &amp;&amp; children.length) {</span>
-<span class="cstat-no" title="statement not covered" >      children.forEach(<span class="fstat-no" title="function not covered" >(c</span>hild) =&gt; <span class="cstat-no" title="statement not covered" >el.appendChild(child))</span>;</span>
+<span class="cstat-no" title="statement not covered" >      children.<span class="fstat-no" title="function not covered" >forEach((c</span>hild) =&gt; <span class="cstat-no" title="statement not covered" >el.appendChild(child))</span>;</span>
     }
 <span class="cstat-no" title="statement not covered" >    return el;</span>
   }
@@ -1537,7 +1537,7 @@ export class YouTubeModal {
       }
 <span class="cstat-no" title="statement not covered" >      if (e.key === Key.ESC) {</span>
 <span class="cstat-no" title="statement not covered" >        this.setActive(false);</span>
-<span class="cstat-no" title="statement not covered" >      } else if (e.key === Key.SPACE) {</span>
+      } else <span class="cstat-no" title="statement not covered" >if (e.key === Key.SPACE) {</span>
 <span class="cstat-no" title="statement not covered" >        if (this.player.getPlayerState() === YT.PlayerState.PLAYING) {</span>
 <span class="cstat-no" title="statement not covered" >          this.player.pauseVideo();</span>
         } else {
@@ -1555,7 +1555,7 @@ export class YouTubeModal {
    * Sets the visibility of the modal by transitioning CSS class states.
    */
   private <span class="fstat-no" title="function not covered" >setVisible(v</span>isible: boolean) {
-<span class="cstat-no" title="statement not covered" >    window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      if (this.player) {</span>
 <span class="cstat-no" title="statement not covered" >        if (visible) {</span>
 <span class="cstat-no" title="statement not covered" >          if (this.player.getPlayerState() !== YT.PlayerState.PLAYING) {</span>
@@ -1569,8 +1569,8 @@ export class YouTubeModal {
 &nbsp;
     // Allow for CSS transitions by enabling the `--enabled` class then the
     // `--visible` class.
-<span class="cstat-no" title="statement not covered" >    window.setTimeout(</span>
-<span class="fstat-no" title="function not covered" >      () =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    window.<span class="fstat-no" title="function not covered" >setTimeout(</span></span>
+      () =&gt; {
 <span class="cstat-no" title="statement not covered" >        this.modalEl.classList.toggle(</span>
           `${this.config.namespace}--enabled`,
           visible
@@ -1578,8 +1578,8 @@ export class YouTubeModal {
       },
       visible ? 0 : this.config.transitionDuration
     );
-<span class="cstat-no" title="statement not covered" >    window.setTimeout(</span>
-<span class="fstat-no" title="function not covered" >      () =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    window.<span class="fstat-no" title="function not covered" >setTimeout(</span></span>
+      () =&gt; {
 <span class="cstat-no" title="statement not covered" >        this.modalEl.classList.toggle(</span>
           `${this.config.namespace}--visible`,
           visible
@@ -1597,7 +1597,7 @@ export class YouTubeModal {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

@@ -2433,13 +2433,13 @@ export class LottieController {
   private scrollEl: HTMLElement;
   private rafProgress: RafProgress;
   private domWatcher: DomWatcher;
-<span class="cstat-no" title="statement not covered" >  private lottieObjects: Array&lt;LottieObject&gt; = [];</span>
+  private lottieObjects: Array&lt;LottieObject&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
   private lottieScrollSettings: LottieScrollSettings;
-<span class="cstat-no" title="statement not covered" >  private currentProgress = 0;</span>
+  private currentProgress = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
   // The top and bottom offsets in pixel number values.
-<span class="cstat-no" title="statement not covered" >  private progressTopOffset = 0;</span>
-<span class="cstat-no" title="statement not covered" >  private progressBottomOffset = 0;</span>
+  private progressTopOffset = <span class="cstat-no" title="statement not covered" >0;</span>
+  private progressBottomOffset = <span class="cstat-no" title="statement not covered" >0;</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  static get $</span>inject() {
 <span class="cstat-no" title="statement not covered" >    return ['$element', '$scope'];</span>
@@ -2499,7 +2499,7 @@ export class LottieController {
     };
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (configData.lotties) {</span>
-<span class="cstat-no" title="statement not covered" >      configData.lotties.forEach(<span class="fstat-no" title="function not covered" >(s</span>ettings: LottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      configData.lotties.<span class="fstat-no" title="function not covered" >forEach((s</span>ettings: LottieObject) =&gt; {</span>
         const data = <span class="cstat-no" title="statement not covered" >{</span>
           ...{
             debugFrame: false,
@@ -2531,7 +2531,7 @@ export class LottieController {
 <span class="cstat-no" title="statement not covered" >      this.createLottieInstances();</span>
     }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    $scope.$on('$destroy', <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    $scope.$on(<span class="fstat-no" title="function not covered" >'$destroy', () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      this.dispose();</span>
     });
   }
@@ -2561,7 +2561,7 @@ export class LottieController {
 &nbsp;
     // On each window resize, test if the root lottie element is visible.
     // If not, mark the lottieScroll to not render or paint.
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.map(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >map((l</span>ottieObject) =&gt; {</span>
       const container = <span class="cstat-no" title="statement not covered" >this.element.querySelector(</span>
         lottieObject.container_selector
       )!;
@@ -2588,7 +2588,7 @@ export class LottieController {
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >resizeLottie(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (lottieObject.lottieInDom) {</span>
 <span class="cstat-no" title="statement not covered" >        lottieObject.lottieInstance.resize();</span>
       }
@@ -2612,8 +2612,8 @@ export class LottieController {
    * Creates lottie instances from the lottie scroll configs.
    */
   protected <span class="fstat-no" title="function not covered" >createLottieInstances(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject, i) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >      is.supportingWebpAsync().then(<span class="fstat-no" title="function not covered" >(s</span>upportsWebp) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject, i) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      is.supportingWebpAsync().<span class="fstat-no" title="function not covered" >then((s</span>upportsWebp) =&gt; {</span>
         const jsonPath =
 <span class="cstat-no" title="statement not covered" >          lottieObject.json_path_webp &amp;&amp; supportsWebp</span>
             ? lottieObject.json_path_webp
@@ -2654,7 +2654,7 @@ export class LottieController {
 <span class="cstat-no" title="statement not covered" >        this.lottieObjects[i].lottieInstance = lottieInstance;</span>
 &nbsp;
         // Also update the end frame if it hasn't been specified.
-<span class="cstat-no" title="statement not covered" >        lottieInstance.addEventListener('DOMLoaded', <span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        lottieInstance.addEventListener(<span class="fstat-no" title="function not covered" >'DOMLoaded', () =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >          if (this.lottieObjects[i].endFrame === 0) {</span>
 <span class="cstat-no" title="statement not covered" >            this.lottieObjects[i].endFrame = lottieInstance.totalFrames;</span>
           }
@@ -2662,7 +2662,7 @@ export class LottieController {
 <span class="cstat-no" title="statement not covered" >          if (this.lottieObjects[i].classTriggers) {</span>
             const startFrame = <span class="cstat-no" title="statement not covered" >this.lottieObjects[i].startFrame;</span>
             const endFrame = <span class="cstat-no" title="statement not covered" >this.lottieObjects[i].endFrame;</span>
-<span class="cstat-no" title="statement not covered" >            this.lottieObjects[i].classTriggers.map(<span class="fstat-no" title="function not covered" >(t</span>rigger) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >            this.lottieObjects[i].classTriggers.<span class="fstat-no" title="function not covered" >map((t</span>rigger) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >              if (is.defined(trigger['fromFrame'])) {</span>
 <span class="cstat-no" title="statement not covered" >                trigger.from = mathf.inverseLerp(</span>
                   startFrame,
@@ -2693,10 +2693,10 @@ export class LottieController {
 <span class="cstat-no" title="statement not covered" >          if (this.lottieObjects[i].interpolations) {</span>
             // First run through the interpolations and convert the
             // fromFrame and endFrame to progress values.
-<span class="cstat-no" title="statement not covered" >            this.lottieObjects[i].interpolations.map(<span class="fstat-no" title="function not covered" >(i</span>nterpolation) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >            this.lottieObjects[i].interpolations.<span class="fstat-no" title="function not covered" >map((i</span>nterpolation) =&gt; {</span>
               const startFrame = <span class="cstat-no" title="statement not covered" >this.lottieObjects[i].startFrame;</span>
               const endFrame = <span class="cstat-no" title="statement not covered" >this.lottieObjects[i].endFrame;</span>
-<span class="cstat-no" title="statement not covered" >              interpolation.progress.map(<span class="fstat-no" title="function not covered" >(p</span>rogress) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >              interpolation.progress.<span class="fstat-no" title="function not covered" >map((p</span>rogress) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >                if (is.defined(progress.fromFrame)) {</span>
 <span class="cstat-no" title="statement not covered" >                  progress.from = mathf.inverseLerp(</span>
                     startFrame,
@@ -2755,7 +2755,7 @@ export class LottieController {
 &nbsp;
             // Add loaded class to mark it is ready.
             // Put to bottom of event queue for intro sequence to startup.
-<span class="cstat-no" title="statement not covered" >            window.setTimeout(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >            window.<span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >              this.element.classList.add('lottie-scroll-loaded');</span>
             });
           } else {
@@ -2794,7 +2794,7 @@ export class LottieController {
     }
 &nbsp;
     // Create a raf timer that will tick from 0-1 for a set duration.
-    const rafTimer = <span class="cstat-no" title="statement not covered" >new RafTimer(<span class="fstat-no" title="function not covered" >(p</span>rogress: number) =&gt; {</span>
+    const rafTimer = <span class="cstat-no" title="statement not covered" >new <span class="fstat-no" title="function not covered" >RafTimer((p</span>rogress: number) =&gt; {</span>
       const currentScrollProgress = <span class="cstat-no" title="statement not covered" >this.getPercent();</span>
 &nbsp;
       const endFrame = <span class="cstat-no" title="statement not covered" >mathf.lerp(</span>
@@ -2838,7 +2838,7 @@ export class LottieController {
         lottieObject.cssInterpolatorInstance.update(adjustedProgress);
     });
 <span class="cstat-no" title="statement not covered" >    rafTimer.setDuration(lottieObject.intro.duration || 300);</span>
-<span class="cstat-no" title="statement not covered" >    rafTimer.onComplete(<span class="fstat-no" title="function not covered" >() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    rafTimer.<span class="fstat-no" title="function not covered" >onComplete(() =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >      lottieObject.introCompleted = true;</span>
 <span class="cstat-no" title="statement not covered" >      rafTimer.dispose();</span>
     });
@@ -2939,7 +2939,7 @@ export class LottieController {
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    this.currentProgress = easedProgress;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject) =&gt; {</span>
       let progress = <span class="cstat-no" title="statement not covered" >easedProgress;</span>
 &nbsp;
       // If we have an intro and haven't completed the playback.
@@ -2985,7 +2985,7 @@ export class LottieController {
     });
 &nbsp;
     // Update css var interpolations and class triggers
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject) =&gt; {</span>
       // If we have an intro and haven't completed the playback.
       const hasIntroAndNotCompleted =
 <span class="cstat-no" title="statement not covered" >        lottieObject.intro &amp;&amp; !lottieObject.introCompleted;</span>
@@ -3005,7 +3005,7 @@ export class LottieController {
   }
 &nbsp;
   protected <span class="fstat-no" title="function not covered" >updateClassTriggers(p</span>rogress: number) {
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (!lottieObject.isOnScreen) {</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
       }
@@ -3013,7 +3013,7 @@ export class LottieController {
       const classesToBeAdded: Array&lt;string&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
       const classesToBeRemoved: Array&lt;string&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
 <span class="cstat-no" title="statement not covered" >      if (lottieObject.classTriggers) {</span>
-<span class="cstat-no" title="statement not covered" >        lottieObject.classTriggers.forEach(<span class="fstat-no" title="function not covered" >(t</span>rigger: LottieClassTrigger) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >        lottieObject.classTriggers.<span class="fstat-no" title="function not covered" >forEach((t</span>rigger: LottieClassTrigger) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          if (mathf.isBetween(progress, +trigger.from, +trigger.to, true)) {</span>
 <span class="cstat-no" title="statement not covered" >            classesToBeAdded.push(trigger.class);</span>
           } else {
@@ -3022,12 +3022,12 @@ export class LottieController {
         });
       }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      classesToBeAdded.forEach(<span class="fstat-no" title="function not covered" >(c</span>lassName) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      classesToBeAdded.<span class="fstat-no" title="function not covered" >forEach((c</span>lassName) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (!lottieObject.activeTriggerClasses.includes(className)) {</span>
 <span class="cstat-no" title="statement not covered" >          this.element.classList.add(className);</span>
         }
       });
-<span class="cstat-no" title="statement not covered" >      classesToBeRemoved.forEach(<span class="fstat-no" title="function not covered" >(c</span>lassName) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      classesToBeRemoved.<span class="fstat-no" title="function not covered" >forEach((c</span>lassName) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        if (lottieObject.activeTriggerClasses.includes(className)) {</span>
 <span class="cstat-no" title="statement not covered" >          this.element.classList.remove(className);</span>
         }
@@ -3040,7 +3040,7 @@ export class LottieController {
     // Set the immediate progress at load.
     const percent = <span class="cstat-no" title="statement not covered" >this.getPercent();</span>
 <span class="cstat-no" title="statement not covered" >    this.rafProgress.setCurrentProgress(percent);</span>
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieObject) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieObject) =&gt; {</span>
       const hasIntroAndNotCompleted =
 <span class="cstat-no" title="statement not covered" >        lottieObject.intro &amp;&amp; !lottieObject.introCompleted;</span>
 <span class="cstat-no" title="statement not covered" >      if (!lottieObject.isOnScreen || hasIntroAndNotCompleted) {</span>
@@ -3104,7 +3104,7 @@ export class LottieController {
   }
 &nbsp;
   protected <span class="fstat-no" title="function not covered" >dispose(): void {</span>
-<span class="cstat-no" title="statement not covered" >    this.lottieObjects.forEach(<span class="fstat-no" title="function not covered" >(l</span>ottieInstance) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.lottieObjects.<span class="fstat-no" title="function not covered" >forEach((l</span>ottieInstance) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      lottieInstance.lottieInstance.destroy();</span>
 <span class="cstat-no" title="statement not covered" >      lottieInstance.cssInterpolatorInstance = null;</span>
     });
@@ -3391,7 +3391,7 @@ export const lottieScrollDirective = <span class="cstat-no" title="statement not
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

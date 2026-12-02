@@ -39,7 +39,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>0/15</span>
             </div>
         
             
@@ -465,13 +465,13 @@ export interface Component {
  * new FooComponent(el, {myOption: 'value'})
  * ```
  */
-export <span class="fstat-no" title="function not covered" >class C</span>omponentRegistry {
-<span class="cstat-no" title="statement not covered" >  observer: MutationObserver = new MutationObserver(this.onMutate.bind(this));</span>
-<span class="cstat-no" title="statement not covered" >  managers: ComponentLifecycleManager[] = [];</span>
+export class ComponentRegistry {
+  observer: MutationObserver = <span class="cstat-no" title="statement not covered" >new MutationObserver(this.onMutate.bind(this));</span>
+  managers: ComponentLifecycleManager[] = <span class="cstat-no" title="statement not covered" >[];</span>
 &nbsp;
   /** Disposes the registry. */
 <span class="fstat-no" title="function not covered" >  dispose() {</span>
-<span class="cstat-no" title="statement not covered" >    this.managers.forEach(<span class="fstat-no" title="function not covered" >(h</span>) =&gt; <span class="cstat-no" title="statement not covered" >h.dispose())</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.managers.<span class="fstat-no" title="function not covered" >forEach((h</span>) =&gt; <span class="cstat-no" title="statement not covered" >h.dispose())</span>;</span>
 <span class="cstat-no" title="statement not covered" >    this.managers = [];</span>
 <span class="cstat-no" title="statement not covered" >    this.stop();</span>
   }
@@ -504,7 +504,7 @@ export <span class="fstat-no" title="function not covered" >class C</span>ompone
 &nbsp;
   /** Updates all component handlers registered to the registry. */
 <span class="fstat-no" title="function not covered" >  update() {</span>
-<span class="cstat-no" title="statement not covered" >    this.managers.forEach(<span class="fstat-no" title="function not covered" >(m</span>) =&gt; <span class="cstat-no" title="statement not covered" >m.update())</span>;</span>
+<span class="cstat-no" title="statement not covered" >    this.managers.<span class="fstat-no" title="function not covered" >forEach((m</span>) =&gt; <span class="cstat-no" title="statement not covered" >m.update())</span>;</span>
   }
 &nbsp;
   private <span class="fstat-no" title="function not covered" >onMutate(m</span>utationList: MutationRecord[]) {
@@ -531,7 +531,7 @@ class ComponentLifecycleManager {
   /** Any args to pass to the component's constructor. */
   args: unknown[];
   /** A map of elements and their mounted components. */
-<span class="cstat-no" title="statement not covered" >  mounted: Map&lt;HTMLElement, Component&gt; = new Map();</span>
+  mounted: Map&lt;HTMLElement, Component&gt; = <span class="cstat-no" title="statement not covered" >new Map();</span>
 &nbsp;
 <span class="fstat-no" title="function not covered" >  constructor(</span>
     name: string,
@@ -567,10 +567,10 @@ class ComponentLifecycleManager {
     }
 &nbsp;
     // Dispose any components that have left the DOM.
-    const diff = <span class="cstat-no" title="statement not covered" >Array.from(this.mounted.keys()).filter(</span>
-<span class="fstat-no" title="function not covered" >      (e</span>l) =&gt; <span class="cstat-no" title="statement not covered" >!active.has(el)</span>
+    const diff = <span class="cstat-no" title="statement not covered" >Array.from(this.mounted.keys()).<span class="fstat-no" title="function not covered" >filter(</span></span>
+      (el) =&gt; <span class="cstat-no" title="statement not covered" >!active.has(el)</span>
     );
-<span class="cstat-no" title="statement not covered" >    diff.forEach(<span class="fstat-no" title="function not covered" >(e</span>l) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    diff.<span class="fstat-no" title="function not covered" >forEach((e</span>l) =&gt; {</span>
       const component = <span class="cstat-no" title="statement not covered" >this.mounted.get(el)!;</span>
 <span class="cstat-no" title="statement not covered" >      component.el.removeAttribute('data-component-mounted');</span>
 <span class="cstat-no" title="statement not covered" >      if (component.dispose) {</span>
@@ -583,7 +583,7 @@ class ComponentLifecycleManager {
 &nbsp;
   /** Disposes any component mounted by the manager. */
 <span class="fstat-no" title="function not covered" >  dispose() {</span>
-<span class="cstat-no" title="statement not covered" >    this.mounted.forEach(<span class="fstat-no" title="function not covered" >(c</span>omponent) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    this.mounted.<span class="fstat-no" title="function not covered" >forEach((c</span>omponent) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      component.el.removeAttribute('data-component-mounted');</span>
 <span class="cstat-no" title="statement not covered" >      if (component.dispose) {</span>
 <span class="cstat-no" title="statement not covered" >        component.dispose();</span>
@@ -601,7 +601,7 @@ export default ComponentRegistry;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-24T08:07:17.568Z
+                at 2026-12-02T16:29:41.164Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
